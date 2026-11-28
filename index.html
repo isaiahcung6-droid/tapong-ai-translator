@@ -88,28 +88,32 @@
     <!-- Header Section -->
     <header class="max-w-5xl mx-auto w-full mb-4">
         <div class="custom-glass rounded-2xl p-4 md:p-6 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 min-w-0">
                 <div class="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden bg-white flex items-center justify-center shadow-lg shadow-blue-500/25 border border-slate-700/50 shrink-0">
                     <img src="IMG_6152.jpeg" alt="Tapong Ai Translator Logo" class="w-full h-full object-cover">
                 </div>
-                <div>
-                    <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-                        TAPONG AI TRANSLATOR
-                        <span class="text-xs bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded-full font-mono">v8.8 (310 Words & Strict Context AI)</span>
-                    </h1>
-                    <p class="text-xs text-slate-400 mt-0.5">Creator: <span class="text-slate-200 font-medium">Isaiah Cung (Lati / Bualthang)</span></p>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white leading-snug">
+                            TAPONG AI TRANSLATOR
+                        </h1>
+                        <span id="versionBadge" class="text-[11px] leading-tight bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-full font-mono whitespace-nowrap">
+                            v8.8 (296 Words &amp; Strict Context AI)
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Creator: <span class="text-slate-200 font-medium">Isaiah Cung (Lati / Bualthang)</span></p>
                 </div>
             </div>
             
-            <div class="flex items-center gap-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800 text-xs w-full md:w-auto">
-                <button id="navDictBtn" onclick="switchTab('dictionary')" class="flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 bg-blue-600 text-white shadow-md flex items-center justify-center gap-2">
+            <div class="flex items-center gap-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800 text-xs w-full md:w-auto shrink-0">
+                <button id="navDictBtn" onclick="switchTab('dictionary')" class="flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 bg-blue-600 text-white shadow-md flex items-center justify-center gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-book"></i>
                     <span>Dictionary</span>
-                    <span class="ml-1 px-1.5 py-0.2 text-[10px] bg-black/20 rounded-full font-mono" id="entryCount">310</span>
+                    <span class="ml-0.5 px-2 py-0.5 text-[10px] leading-none bg-black/25 rounded-full font-mono" id="entryCount">296</span>
                 </button>
-                <button id="navAiBtn" onclick="switchTab('ai')" class="flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2">
+                <button id="navAiBtn" onclick="switchTab('ai')" class="flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-robot text-indigo-400"></i>
-                    <span>AI Q&A Assistant</span>
+                    <span>AI Q&amp;A Assistant</span>
                 </button>
             </div>
         </div>
@@ -156,7 +160,7 @@
                     <p class="text-sm">No dictionary entries found for your search.</p>
                     <button onclick="askAiFromSearch()" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600/30 border border-indigo-500/40 hover:bg-indigo-600/50 text-indigo-300 text-xs font-medium rounded-xl transition">
                         <i class="fa-solid fa-sparkles"></i>
-                        <span>Ask Tapong AI Q&A Assistant instead?</span>
+                        <span>Ask Tapong AI Q&amp;A Assistant instead?</span>
                     </button>
                 </div>
             </div>
@@ -177,7 +181,7 @@
                                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                             </span>
                         </h3>
-                        <p class="text-xs text-slate-400">Smart Dictionary & Exact Match Assistant</p>
+                        <p class="text-xs text-slate-400">Smart Dictionary &amp; Exact Match Assistant</p>
                     </div>
                 </div>
                 <button onclick="clearChat()" class="text-xs text-slate-400 hover:text-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-800 hover:bg-slate-800 transition">
@@ -200,8 +204,8 @@
                         <i class="fa-solid fa-robot"></i>
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-none p-3.5 max-w-[85%] text-slate-200 space-y-1.5">
-                        <p class="font-medium text-xs text-indigo-400">Tapong Al Assistant</p>
-                        <p class="text-xs md:text-sm">Hello! I am your Tapong Al Assistant. Smart exact-matching is active! Type any word or sentence in Tapong, English, or Myanmar.</p>
+                        <p class="font-medium text-xs text-indigo-400">Tapong AI Assistant</p>
+                        <p class="text-xs md:text-sm">Hello! I am your Tapong AI Assistant. Smart exact-matching is active! Type any word or sentence in Tapong, English, or Myanmar.</p>
                     </div>
                 </div>
             </div>
@@ -214,6 +218,14 @@
                 </button>
             </div>
         </div>
+
+        <noscript>
+            <section class="custom-glass rounded-2xl p-4 mt-4 text-xs text-slate-300 space-y-2">
+                <h2>Tapong AI Translator &amp; Dictionary</h2>
+                <p>Tapong is a traditional ethnic language spoken by the Tapong community in Myanmar. Created by Isaiah Cung (Lati / Bualthang).</p>
+                <p>Sample Tapong words: Ai (Speak / စကားပြောသည်), Hawh (Go / သွားသည်), Ra (Come / လာသည်), Ti (Water / ရေ), Hlai (Food / ထမင်း), In (House / အိမ်).</p>
+            </section>
+        </noscript>
 
     </main>
 
@@ -576,7 +588,7 @@
             { id: 310, tapong: "Nu", english: "Women", myanmar: "အမျိုးသမီး" }
         ];
 
-        // AI ASSISTANT SENTENCE & GRAMMAR CONTEXT (240-241, 246-247, 250-257, 263-264) — NOT SHOWN IN DICTIONARY TABLE
+        // AI ASSISTANT SENTENCE & GRAMMAR CONTEXT — NOT SHOWN IN DICTIONARY TABLE
         const AI_EXTRA_ENTRIES = [
             { id: 240, tapong: "Hello, na hming zei si khaw, na hming zei tin ko khaw?", english: "Hello, what is your name?", myanmar: "မင်္ဂလာပါ၊ သင့်နာမည် ဘယ်လိုခေါ်ပါသလဲ။" },
             { id: 241, tapong: "Ka Hming ah van uk si. Van uk ti in ko si", english: "My name is Van Uk. I am called Van Uk", myanmar: "ငါ့နာမည်က Van Uk ပါ။ Van Uk လို့ ခေါ်ပါတယ်။" },
@@ -594,30 +606,17 @@
             { id: 264, tapong: "in", english: "Singular suffix (means is singular noun)", myanmar: "အနည်းကိန်း ပြသော စကားလုံး" }
         ];
 
-        // TAPONG GRAMMAR RULES
-        const TAPONG_GRAMMAR_RULES = [
-            { id: 1, rule: "Base verb unchanged", desc: "ကြိယာ ပုံစံပြောင်းလဲခြင်းမရှိပါ" },
-            { id: 2, rule: "Aspect particle celh ha", desc: "ပြီးစီးမှုကိုပြသော celh ha အသုံး" },
-            { id: 3, rule: "Connector ah", desc: "စကားဆက်အနေဖြင့် ah ကိုသာ သုံးရမည် (hi လုံးဝမသုံးရ)" },
-            { id: 4, rule: "Forbidden words", desc: "tha, iang, mawi များကို တင်းကြပ်စွာ တားမြစ်သည်" },
-            { id: 5, rule: "SOV order", desc: "SOV ဝါကျတည်ဆောက်ပုံ" },
-            { id: 6, rule: "Pronoun alignment", desc: "နာမ်စားများသုံးစွဲခြင်း" },
-            { id: 7, rule: "Plural un", desc: "အများကိန်းပြ un နောက်ဆက်" },
-            { id: 8, rule: "Singular in", desc: "အနည်းကိန်းပြ in နောက်ဆက်" },
-            { id: 9, rule: "Question cim", desc: "မေးခွန်းပုံစံ cim အသုံး" },
-            { id: 10, rule: "No hi connector", desc: "hi ကို စကားဆက်အဖြစ် လုံးဝမသုံးရ" },
-            { id: 11, rule: "Pure vocabulary", desc: "သီးသန့်စစ်မှန်သော တပေါင်ဝေါဟာရများ" },
-            { id: 12, rule: "Negation ai si tawh", desc: "ငြင်းဆိုချက် ai si tawh" },
-            { id: 13, rule: "Negation ai si ngua", desc: "ငြင်းဆိုချက် ai si ngua" },
-            { id: 14, rule: "Direct refusal ai", desc: "တိုက်ရိုက်ငြင်းပယ်ချက် ai" }
-        ];
-
         let selectedWord = null;
         const tbody = document.getElementById('dictionaryBody');
         const searchInput = document.getElementById('searchInput');
         const clearBtn = document.getElementById('clearBtn');
         const noResults = document.getElementById('noResults');
         const entryCount = document.getElementById('entryCount');
+        const versionBadge = document.getElementById('versionBadge');
+
+        if (versionBadge) {
+            versionBadge.textContent = `v8.8 (${rawList.length} Words & Strict Context AI)`;
+        }
 
         function renderTable(data) {
             tbody.innerHTML = '';
@@ -673,13 +672,13 @@
             if (tab === 'dictionary') {
                 dictSec.classList.remove('hidden');
                 aiSec.classList.add('hidden');
-                dictBtn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 bg-blue-600 text-white shadow-md flex items-center justify-center gap-2';
-                aiBtn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2';
+                dictBtn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 bg-blue-600 text-white shadow-md flex items-center justify-center gap-2 whitespace-nowrap';
+                aiBtn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2 whitespace-nowrap';
             } else {
                 dictSec.classList.add('hidden');
                 aiSec.classList.remove('hidden');
-                aiBtn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 bg-indigo-600 text-white shadow-md flex items-center justify-center gap-2';
-                dictBtn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2';
+                aiBtn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 bg-indigo-600 text-white shadow-md flex items-center justify-center gap-2 whitespace-nowrap';
+                dictBtn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2 whitespace-nowrap';
             }
         }
 
@@ -792,7 +791,6 @@
             });
         }
 
-        // Context-Aware Example Generator for All Dictionary Words (9 Categories Rule)
         function generateNaturalExample(item) {
             const rawWord = (item.tapong || '').split(/[,/]/)[0].trim();
             const lowerWord = rawWord.toLowerCase();
@@ -800,7 +798,6 @@
             const lowerEng = firstEng.toLowerCase();
             const firstMy = (item.myanmar || '').split(/[,/]/)[0].trim();
 
-            // 1. Animals & Meats (တိရစ္ဆာန်နှင့် အသားများ)
             if (["ar", "vok", "kualpaw", "vaw no", "ui co", "ar sa"].includes(lowerWord)) {
                 return {
                     tapong: ` ${rawWord} ah ran nung teh ah inn vul tuh in pha si.`,
@@ -809,7 +806,6 @@
                 };
             }
 
-            // 2. Fruits & Foods (အသီးအနှံနှင့် အစားအစာများ)
             if (["ben hla", "kual hai", "ma kiang", "an taw", "ar ti", "an cang kha", "pihuam", "hlai", "hmeh"].includes(lowerWord)) {
                 return {
                     tapong: `Hi ${rawWord} ah a ur ngai si, ei celh ha.`,
@@ -818,7 +814,6 @@
                 };
             }
 
-            // 3. Drinks & Water (အရည်နှင့် ရေ)
             if (["ti", "zu"].includes(lowerWord)) {
                 return {
                     tapong: `Dang rum le ${rawWord} in in.`,
@@ -827,7 +822,6 @@
                 };
             }
 
-            // 4. Family & People (မိသားစုနှင့် လူပုဂ္ဂိုလ်များ)
             if (["nu", "pa", "pasal", "zi", "mipa", "nupang", "naupang", "mi nung", "buai", "huaitu", "pu", "pi", "nau u", "ral", "siangphahrang", "siangpharang nu"].includes(lowerWord)) {
                 return {
                     tapong: `Ka ${lowerWord} ah mi pha ngai si.`,
@@ -836,7 +830,6 @@
                 };
             }
 
-            // 5. Locations & Buildings (နေရာဒေသနှင့် အဆောက်အအုံများ)
             if (["in", "inn", "tuang in", "biak in", "si zung", "zung", "khua", "khuapui", "ram", "hmun", "um hmun", "lut hmun", "suak hmun"].includes(lowerWord)) {
                 return {
                     tapong: ` ${rawWord} ah ka om.`,
@@ -845,7 +838,6 @@
                 };
             }
 
-            // 6. Clothing & Personal Items (အဝတ်အထည်နှင့် ကိုယ်ပိုင်ပစ္စည်းများ)
             if (["ang ki", "bongbi", "but", "ke zep", "mit ha lang", "ca uk", "cabuai", "toh khiang", "dongkham"].includes(lowerWord)) {
                 return {
                     tapong: `Hi ${lowerWord} ah a tiar ngai si.`,
@@ -854,7 +846,6 @@
                 };
             }
 
-            // 7. Days, Time & Schedule (နေ့ရက်များ၊ အချိန်နှင့် အလုပ်ချိန်များ)
             if (lowerWord.includes("ni") || lowerWord.includes("zarh") || lowerWord.includes("hla") || lowerWord.includes("kum") || ["tu ni", "ni hni", "thaizing", "zan", "zing pha", "caan", "nazi", "minit", "sekan"].some(w => lowerWord.includes(w))) {
                 return {
                     tapong: `${rawWord} ah hna per hrih ang.`,
@@ -863,7 +854,6 @@
                 };
             }
 
-            // 8. Movement & Actions (သွားလာလှုပ်ရှားမှုနှင့် လုပ်ဆောင်ချက်များ)
             if (["hawh", "tlung", "ra", "ra leh", "tlan", "vak", "duan", "ding", "to", "zal", "it"].includes(lowerWord)) {
                 return {
                     tapong: `In ah pha tak in ${lowerWord} in.`,
@@ -872,7 +862,6 @@
                 };
             }
 
-            // 9. General Usage for Any Other Dictionary Words
             return {
                 tapong: `Hi "${rawWord}" ah Tapong uan tah "${firstMy}" ti in a si.`,
                 english: `In Tapong, "${rawWord}" means "${firstEng}".`,
@@ -944,7 +933,7 @@
                         <i class="fa-solid fa-robot"></i>
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-none p-3.5 max-w-[85%] text-slate-200 space-y-1.5">
-                        <p class="font-medium text-xs text-indigo-400">Tapong Al Assistant</p>
+                        <p class="font-medium text-xs text-indigo-400">Tapong AI Assistant</p>
                         <p class="text-xs md:text-sm whitespace-pre-line">${text}</p>
                     </div>
                 </div>
@@ -961,8 +950,8 @@
                         <i class="fa-solid fa-robot"></i>
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-none p-3.5 max-w-[85%] text-slate-200 space-y-1.5">
-                        <p class="font-medium text-xs text-indigo-400">Tapong Al Assistant</p>
-                        <p class="text-xs md:text-sm">Hello! I am your Tapong Al Assistant. Smart exact-matching is active! Type any word or sentence in Tapong, English, or Myanmar.</p>
+                        <p class="font-medium text-xs text-indigo-400">Tapong AI Assistant</p>
+                        <p class="text-xs md:text-sm">Hello! I am your Tapong AI Assistant. Smart exact-matching is active! Type any word or sentence in Tapong, English, or Myanmar.</p>
                     </div>
                 </div>
             `;

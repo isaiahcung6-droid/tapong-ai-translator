@@ -721,66 +721,103 @@
             }
             synth.cancel();
 
-            const voices = synth.getVoices ? synth.getVoices() : [];
-            const myVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('my'));
-            const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            function pickFemaleVoice(voices, langPrefix) {
+                const matching = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+                if (matching.length === 0) return null;
 
-            const itemsToSpeak = [];
-            if (selectedWord.tapong) {
-                itemsToSpeak.push({ text: selectedWord.tapong, lang: 'en-US', voice: enVoice || null });
-            }
-            if (selectedWord.english) {
-                itemsToSpeak.push({ text: selectedWord.english, lang: 'en-US', voice: enVoice || null });
-            }
-            if (selectedWord.myanmar && myVoice) {
-                itemsToSpeak.push({ text: selectedWord.myanmar, lang: 'my-MM', voice: myVoice });
-            }
+                const femaleKeywords = [
+                    'female', 'woman', 'samantha', 'karen', 'moira', 'victoria',
+                    'tessa', 'fiona', 'veena', 'zira', 'hazel', 'susan',
+                    'jenny', 'aria', 'sara', 'ava', 'allison', 'emma', 'amy', 'joanna', 'kendra', 'kimberly', 'salli', 'ivy', 'nilar'
+                ];
 
-            if (itemsToSpeak.length === 0) {
-                resetListenBtn();
-                return;
+                const femaleMatch = matching.find(v => {
+                    const name = (v.name || '').toLowerCase();
+                    return femaleKeywords.some(kw => name.includes(kw));
+                });
+
+                return femaleMatch || matching[0];
             }
 
-            let currentIndex = 0;
+            function runSpeech() {
+                const voices = synth.getVoices ? synth.getVoices() : [];
+                const myVoice = pickFemaleVoice(voices, 'my');
+                const enVoice = pickFemaleVoice(voices, 'en');
 
-            function speakNext() {
-                if (currentIndex >= itemsToSpeak.length) {
+                const itemsToSpeak = [];
+                if (selectedWord.tapong) {
+                    itemsToSpeak.push({ text: selectedWord.tapong, lang: 'en-US', voice: enVoice || null });
+                }
+                if (selectedWord.english) {
+                    itemsToSpeak.push({ text: selectedWord.english, lang: 'en-US', voice: enVoice || null });
+                }
+                if (selectedWord.myanmar && myVoice) {
+                    itemsToSpeak.push({ text: selectedWord.myanmar, lang: 'my-MM', voice: myVoice });
+                }
+
+                if (itemsToSpeak.length === 0) {
                     resetListenBtn();
                     return;
                 }
 
-                const currentItem = itemsToSpeak[currentIndex];
-                const msg = new SpeechSynthesisUtterance(currentItem.text);
-                msg.lang = currentItem.lang;
-                if (currentItem.voice) {
-                    msg.voice = currentItem.voice;
+                let currentIndex = 0;
+
+                function speakNext() {
+                    if (currentIndex >= itemsToSpeak.length) {
+                        resetListenBtn();
+                        return;
+                    }
+
+                    const currentItem = itemsToSpeak[currentIndex];
+                    const msg = new SpeechSynthesisUtterance(currentItem.text);
+                    msg.lang = currentItem.lang;
+                    if (currentItem.voice) {
+                        msg.voice = currentItem.voice;
+                    }
+                    msg.rate = 0.85;
+                    msg.pitch = 1.08;
+
+                    window.__tapongCurrentUtterance = msg;
+
+                    let advanced = false;
+                    const moveNext = () => {
+                        if (advanced) return;
+                        advanced = true;
+                        clearTimeout(safetyTimer);
+                        currentIndex++;
+                        setTimeout(speakNext, 60);
+                    };
+
+                    const safetyTimer = setTimeout(moveNext, 6000);
+
+                    msg.onend = moveNext;
+                    msg.onerror = moveNext;
+
+                    try {
+                        synth.speak(msg);
+                    } catch (err) {
+                        moveNext();
+                    }
                 }
-                msg.rate = 0.85;
 
-                window.__tapongCurrentUtterance = msg;
-
-                let advanced = false;
-                const moveNext = () => {
-                    if (advanced) return;
-                    advanced = true;
-                    clearTimeout(safetyTimer);
-                    currentIndex++;
-                    setTimeout(speakNext, 60);
-                };
-
-                const safetyTimer = setTimeout(moveNext, 6000);
-
-                msg.onend = moveNext;
-                msg.onerror = moveNext;
-
-                try {
-                    synth.speak(msg);
-                } catch (err) {
-                    moveNext();
-                }
+                setTimeout(speakNext, 80);
             }
 
-            setTimeout(speakNext, 80);
+            if (synth.getVoices && synth.getVoices().length === 0 && 'onvoiceschanged' in synth) {
+                let started = false;
+                synth.onvoiceschanged = () => {
+                    if (started) return;
+                    started = true;
+                    runSpeech();
+                };
+                setTimeout(() => {
+                    if (started) return;
+                    started = true;
+                    runSpeech();
+                }, 250);
+            } else {
+                runSpeech();
+            }
         }
 
         function copyModalText() {

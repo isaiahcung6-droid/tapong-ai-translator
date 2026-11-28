@@ -751,7 +751,8 @@
                 if (selectedWord.english) {
                     itemsToSpeak.push({ text: selectedWord.english, lang: 'en-US', voice: enVoice || null });
                 }
-                if (selectedWord.myanmar) { itemsToSpeak.push({ text: selectedWord.myanmar, lang: 'en-US', voice: enVoice || null }); }
+                if (selectedWord.myanmar) {
+                    itemsToSpeak.push({ text: selectedWord.myanmar, lang: 'en-US', voice: enVoice || null });
                 }
 
                 if (itemsToSpeak.length === 0) {

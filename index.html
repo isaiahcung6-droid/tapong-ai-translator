@@ -751,8 +751,7 @@
                 if (selectedWord.english) {
                     itemsToSpeak.push({ text: selectedWord.english, lang: 'en-US', voice: enVoice || null });
                 }
-                if (selectedWord.myanmar && myVoice) {
-                    itemsToSpeak.push({ text: selectedWord.myanmar, lang: 'my-MM', voice: myVoice });
+                if (selectedWord.myanmar) { itemsToSpeak.push({ text: selectedWord.myanmar, lang: 'en-US', voice: enVoice || null }); }
                 }
 
                 if (itemsToSpeak.length === 0) {
@@ -835,7 +834,7 @@
             const lowerEng = firstEng.toLowerCase();
             const firstMy = (item.myanmar || '').split(/[,/]/)[0].trim();
 
-            if (["ar", "vok", "kualpaw", "vaw no", "ui co", "ar sa"].includes(lowerWord)) {
+            if (["ar", "vok", "kualpaw", "vaw no", "ui co"].includes(lowerWord)) {
                 return {
                     tapong: ` ${rawWord} ah ran nung teh ah inn vul tuh in pha si.`,
                     english: ` ${lowerEng} is make a good pet.`,
@@ -843,7 +842,7 @@
                 };
             }
 
-            if (["ben hla", "kual hai", "ma kiang", "an taw", "ar ti", "an cang kha", "pihuam", "hlai", "hmeh"].includes(lowerWord)) {
+            if (["ben hla", "kual hai", "ma kiang", "an taw", "ar ti", "arsa", "an cang kha", "pihuam", "hlai", "hmeh"].includes(lowerWord)) {
                 return {
                     tapong: `Hi ${rawWord} ah a ur ngai si, ei celh ha.`,
                     english: `This ${lowerEng} is very delicious, already eaten/finished.`,
@@ -862,7 +861,7 @@
             if (["nu", "pa", "pasal", "zi", "mipa", "nupang", "naupang", "mi nung", "buai", "huaitu", "pu", "pi", "nau u", "ral", "siangphahrang", "siangpharang nu"].includes(lowerWord)) {
                 return {
                     tapong: `Ka ${lowerWord} ah mi pha ngai si.`,
-                    english: `My ${lowerEng} is a very good person.`,
+                    english: `My ${lowerEng} is a good person.`,
                     myanmar: `ငါ့ရဲ့ "${firstMy}" က အလွန်ကောင်းတဲ့လူ ဖြစ်ပါတယ်။`
                 };
             }
@@ -875,23 +874,23 @@
                 };
             }
 
-            if (["ang ki", "bongbi", "but", "ke zep", "mit ha lang", "ca uk", "cabuai", "toh khiang", "dongkham"].includes(lowerWord)) {
+            if (["ang ki", "bongbi", "but", "ke zep", "mit ha lang", "halang", "ca uk", "cabuai", "inn, in", "duawr", "sizung", "biak inn", "toh khiang", "dongkham"].includes(lowerWord)) {
                 return {
-                    tapong: `Hi ${lowerWord} ah a tiar ngai si.`,
-                    english: `This ${lowerEng} is very new.`,
-                    myanmar: `ဒီ "${firstMy}" က အလွန်အသစ်ဖြစ်ပါတယ်။`
+                    tapong: `Hi ${lowerWord} ah a tiar si.`,
+                    english: `This ${lowerEng} is new.`,
+                    myanmar: `ဒီ "${firstMy}" က အသစ်ဖြစ်ပါတယ်။`
                 };
             }
 
-            if (lowerWord.includes("ni") || lowerWord.includes("zarh") || lowerWord.includes("hla") || lowerWord.includes("kum") || ["tu ni", "ni hni", "thaizing", "zan", "zing pha", "caan", "nazi", "minit", "sekan"].some(w => lowerWord.includes(w))) {
+            if (lowerWord.includes("ni") || lowerWord.includes("zarh") || lowerWord.includes("hla") || lowerWord.includes("kum") || ["tu ni", "ni hni", "thaizing", "thaizawh", "zan", "zing pha", "caan", "nazi", "minit", "sekan"].some(w => lowerWord.includes(w))) {
                 return {
                     tapong: `${rawWord} ah hna per hrih ang.`,
                     english: `On ${firstEng} I will go to work.`,
-                    myanmar: ` "${firstMy}" မှာ အလုပ်သွားလုပ်မယ်။`
+                    myanmar: ` "${firstMy}" မှာ အလုပ်သွားမယ်။`
                 };
             }
 
-            if (["hawh", "tlung", "ra", "ra leh", "tlan", "vak", "duan", "ding", "to", "zal", "it"].includes(lowerWord)) {
+            if (["hawh", "tlung", "ra", "ra leh", "tlan", "vak", "ding", "to", "zal", "it"].includes(lowerWord)) {
                 return {
                     tapong: `In ah pha tak in ${lowerWord} in.`,
                     english: `Do ${lowerEng} properly at home.`,
@@ -900,9 +899,9 @@
             }
 
             return {
-                tapong: `Hi "${rawWord}" ah Tapong uan tah "${firstMy}" ti in a si.`,
-                english: `In Tapong, "${rawWord}" means "${firstEng}".`,
-                myanmar: `တပေါင်ဘာသာတွင် "${rawWord}" သည် "${firstMy}" ဟု အဓိပ္ပာယ်ရသည်။`
+                tapong: `Hi "${rawWord}" ah Tapong Ai Translator "${firstMy}" i tah a kim in ngan hak om lai ngua si.`,
+                english: `This "${rawWord}" has not been written in Tapong Ai Translator "${firstEng}".`,
+                myanmar: `ဒီ "${rawWord}" ကို Tapong Ai Translator မှာ "${firstMy}" ပြီးပြည့်စုံစွာ ရေးသားခြင်းမရှိသေးပါ။`
             };
         }
 
@@ -1010,6 +1009,7 @@
 `**What is Tapong**
 
 * **English:** Tapong is a traditional ethnic language spoken by the Tapong community in Myanmar. The Tapong people primarily reside in villages such as Lati, Kulzam, Lungbum, Parte, Simzual, Farkhuam, as well as in plains areas.
+
 * **Myanmar:** တပေါင်ဆိုသည်မှာ မြန်မာနိုင်ငံရှိ တပေါင်လူ့အသိုင်းအဝိုင်း ပြောဆိုကြသော ရိုးရာတိုင်းရင်းသားဘာသာစကား တစ်ခုဖြစ်သည်။ တပေါင်လူမျိုးများသည် Lati, Kulzam, Lungbum, Parte, Simzual, Farkhuam ကဲ့သို့သော ရွာများအပြင် မြေပြန့်ဒေသများတွင်လည်း အဓိက နေထိုင်ကြသည်။`;
                 appendAiMessage(q1Response);
                 return;

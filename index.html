@@ -861,16 +861,16 @@
             if (["ai"].includes(lowerWord)) {
                 return {
                     tapong: `Tapong ${rawWord} zir in.`,
-                    english: `try to ${rawWord} in tapong.`,
-                    myanmar: `Tapong လို ${rawWord} တတ်အောင်သင်ပါ။`
+                    english: `try to ${lowerEng} in tapong.`,
+                    myanmar: `Tapong လို ${firstMy} တတ်အောင်သင်ပါ။`
                 };
             }
 
             if (["uan"].includes(lowerWord)) {
                 return {
-                    tapong: `Tapong ${rawWord} ai zir in.`,
-                    english: `Learn tapong ${rawWord}.`,
-                    myanmar: `Tapong ${rawWord} လေ့လာသင်ယူပါ။`
+                    tapong: `Tapong ${rawWord} in ai zir in.`,
+                    english: `Learn tapong ${lowerEng}.`,
+                    myanmar: `Tapong ${firstMy} လေ့လာသင်ယူပါ။`
                 };
             }
 

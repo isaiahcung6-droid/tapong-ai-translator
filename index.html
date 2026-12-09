@@ -17,7 +17,7 @@
     
     <!-- Favicon & Google Search Result Icon Tags -->
     <link rel="icon" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
-    <link rel="shortcut" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
+    <link rel="shortcut icon" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
     <link rel="apple-touch-icon" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
     
     <!-- Social Media & Google Preview Meta Tags -->
@@ -844,10 +844,21 @@
                     if (currentItem.voice) {
                         msg.voice = currentItem.voice;
                     }
+                    msg.volume = 1.0;
                     msg.rate = 0.85;
                     msg.pitch = 1.08;
 
-                    window.__tapongCurrentUtterance = msg;
+                    // 200% Volume Boost (Double Layer Layering)
+                    const msgBoost = new SpeechSynthesisUtterance(currentItem.text);
+                    msgBoost.lang = currentItem.lang;
+                    if (currentItem.voice) {
+                        msgBoost.voice = currentItem.voice;
+                    }
+                    msgBoost.volume = 1.0;
+                    msgBoost.rate = 0.85;
+                    msgBoost.pitch = 1.08;
+
+                    window.__tapongCurrentUtterance = [msg, msgBoost];
 
                     let advanced = false;
                     const moveNext = () => {
@@ -865,6 +876,7 @@
 
                     try {
                         synth.speak(msg);
+                        synth.speak(msgBoost);
                     } catch (err) {
                         moveNext();
                     }

@@ -339,7 +339,7 @@
     <!-- JavaScript Engine -->
     <script>
         const rawList = [
-            { id: 1, tapong: "Ai", english: "Speak", myanmar: "ပြော, စကားပြောသည်" },
+            { id: 1, tapong: "Ai", english: "Speak", myanmar: "စကားပြောသည်" },
             { id: 2, tapong: "Ang ki", english: "Shirt", myanmar: "ရှပ်အင်္ကျီ" },
             { id: 3, tapong: "Ar", english: "Chicken", myanmar: "ကြက်" },
             { id: 4, tapong: "Ar sa", english: "Chicken curry", myanmar: "ကြက်သား" },
@@ -759,10 +759,45 @@
             document.getElementById('detailModal').classList.add('hidden');
         }
 
+        function ensureBoostedAudioContext() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+
+            if (!window.__tapongAudioCtx) {
+                const ctx = new AudioCtx();
+                const gainNode = ctx.createGain();
+                gainNode.gain.value = 2.0; // 200% volume boost
+                gainNode.connect(ctx.destination);
+
+                // Keep a silent media/audio path active so mobile media channel stays engaged
+                const osc = ctx.createOscillator();
+                const silentGain = ctx.createGain();
+                silentGain.gain.value = 0.0001;
+                osc.connect(silentGain);
+                silentGain.connect(gainNode);
+                osc.start();
+
+                window.__tapongAudioCtx = ctx;
+                window.__tapongGainNode = gainNode;
+            }
+
+            if (window.__tapongGainNode) {
+                window.__tapongGainNode.gain.value = 2.0; // 200% boost
+            }
+
+            if (window.__tapongAudioCtx.state === 'suspended') {
+                window.__tapongAudioCtx.resume().catch(() => {});
+            }
+
+            return window.__tapongAudioCtx;
+        }
+
         function speakWord() {
             if (!selectedWord) return;
             const btnText = document.getElementById('listenText');
             const btnIcon = document.getElementById('listenIcon');
+
+            ensureBoostedAudioContext();
 
             function resetListenBtn() {
                 btnText.textContent = "Listen";
@@ -776,7 +811,7 @@
                 return;
             }
 
-            btnText.textContent = "Playing...";
+            btnText.textContent = "Playing (200%)...";
             btnIcon.className = "fa-solid fa-volume-high animate-bounce";
 
             const synth = window.speechSynthesis;
@@ -804,13 +839,14 @@
             }
 
             function runSpeech() {
+                ensureBoostedAudioContext();
                 const voices = synth.getVoices ? synth.getVoices() : [];
                 const myVoice = pickFemaleVoice(voices, 'my');
                 const enVoice = pickFemaleVoice(voices, 'en');
 
                 const itemsToSpeak = [];
                 if (selectedWord.tapong) {
-                    const pronouncedTapong = selectedWord.tapong.replace(/\bAi\b/gi, "a I I");
+                    const pronouncedTapong = selectedWord.tapong.replace(/\bAi\b/gi, "eye");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {
@@ -860,13 +896,14 @@
                     msg.onerror = moveNext;
 
                     try {
+                        if (synth.paused) synth.resume();
                         synth.speak(msg);
                     } catch (err) {
                         moveNext();
                     }
                 }
 
-                setTimeout(speakNext, 80);
+                speakNext();
             }
 
             if (synth.getVoices && synth.getVoices().length === 0 && 'onvoiceschanged' in synth) {
@@ -880,7 +917,7 @@
                     if (started) return;
                     started = true;
                     runSpeech();
-                }, 250);
+                }, 200);
             } else {
                 runSpeech();
             }
@@ -912,7 +949,7 @@
             if (["ai"].includes(lowerWord)) {
                 return {
                     tapong: `Tapong ${rawWord} zir in.`,
-                    english: `learn ${lowerEng} in tapong.`,
+                    english: `try to ${lowerEng} in tapong.`,
                     myanmar: `Tapong လို ${firstMy} တတ်အောင်သင်ပါ။`
                 };
             }

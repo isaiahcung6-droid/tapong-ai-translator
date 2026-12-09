@@ -17,7 +17,7 @@
     
     <!-- Favicon & Google Search Result Icon Tags -->
     <link rel="icon" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
-    <link rel="shortcut icon" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
+    <link rel="shortcut" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
     <link rel="apple-touch-icon" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
     
     <!-- Social Media & Google Preview Meta Tags -->
@@ -810,7 +810,13 @@
 
                 const itemsToSpeak = [];
                 if (selectedWord.tapong) {
-                    itemsToSpeak.push({ text: selectedWord.tapong, lang: 'en-US', voice: enVoice || null });
+                    const pronouncedTapong = selectedWord.tapong.replace(/\bAi\b/gi, "အိုင်း");
+                    const hasMyanmarScript = /[\u1000-\u109F]/.test(pronouncedTapong);
+                    itemsToSpeak.push({
+                        text: pronouncedTapong,
+                        lang: hasMyanmarScript ? 'my-MM' : 'en-US',
+                        voice: hasMyanmarScript ? (myVoice || enVoice || null) : (enVoice || null)
+                    });
                 }
                 if (selectedWord.english) {
                     itemsToSpeak.push({ text: selectedWord.english, lang: 'en-US', voice: enVoice || null });

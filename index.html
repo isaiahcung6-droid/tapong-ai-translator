@@ -17,7 +17,7 @@
     
     <!-- Favicon & Google Search Result Icon Tags -->
     <link rel="icon" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
-    <link rel="shortcut" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
+    <link rel="shortcut icon" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
     <link rel="apple-touch-icon" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
     
     <!-- Social Media & Google Preview Meta Tags -->
@@ -888,13 +888,46 @@
 
         function copyModalText() {
             if (!selectedWord) return;
-            const textToCopy = `Tapong: ${selectedWord.tapong}\nEnglish:${selectedWord.english}\nMyanmar: ${selectedWord.myanmar}`; navigator.clipboard.writeText(textToCopy).then(() => { alert('Copied to clipboard!'); }); }  function generateNaturalExample(item) { const rawWord = (item.tapong \vert{}\vert{} '').split(/[,/]/)[0].trim(); const lowerWord = rawWord.toLowerCase(); const firstEng = (item.english \vert{}\vert{} '').split(/[,/]/)[0].trim(); const lowerEng = firstEng.toLowerCase(); const firstMy = (item.myanmar \vert{}\vert{} '').split(/[,/]/)[0].trim();  if (["ar", "vok", "kualpaw", "vaw no", "ui co"].includes(lowerWord)) { return { tapong: ` ${rawWord} ah ran nung teh ah inn vul tuh in pha si.`,
+            const textToCopy = `Tapong: ${selectedWord.tapong}\nEnglish: ${selectedWord.english}\nMyanmar: ${selectedWord.myanmar}`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert('Copied to clipboard!');
+            });
+        }
+
+        function generateNaturalExample(item) {
+            const rawWord = (item.tapong || '').split(/[,/]/)[0].trim();
+            const lowerWord = rawWord.toLowerCase();
+            const firstEng = (item.english || '').split(/[,/]/)[0].trim();
+            const lowerEng = firstEng.toLowerCase();
+            const firstMy = (item.myanmar || '').split(/[,/]/)[0].trim();
+
+            if (["ar", "vok", "kualpaw", "vaw no", "ui co"].includes(lowerWord)) {
+                return {
+                    tapong: ` ${rawWord} ah ran nung teh ah inn vul tuh in pha si.`,
                     english: ` ${lowerEng} is make a good pet.`,
-                    myanmar: `ဒီ "${firstMy}" ဟာ ကောင်းမွန်တဲ့ အိမ်မွေး တိရစ္ဆာန်တွေ ဖြစ်ပါတယ်။` }; }  if (["ai"].includes(lowerWord)) { return { tapong: `Tapong ${rawWord} zir in.`,
+                    myanmar: `ဒီ "${firstMy}" ဟာ ကောင်းမွန်တဲ့ အိမ်မွေး တိရစ္ဆာန်တွေ ဖြစ်ပါတယ်။`
+                };
+            }
+            
+            if (["ai"].includes(lowerWord)) {
+                return {
+                    tapong: `Tapong ${rawWord} zir in.`,
                     english: `try to ${lowerEng} in tapong.`,
-                    myanmar: `Tapong လို ${firstMy} တတ်အောင်သင်ပါ။` }; }  if (["uan"].includes(lowerWord)) { return { tapong: `Tapong ${rawWord} in ai zir in.`,
+                    myanmar: `Tapong လို ${firstMy} တတ်အောင်သင်ပါ။`
+                };
+            }
+
+            if (["uan"].includes(lowerWord)) {
+                return {
+                    tapong: `Tapong ${rawWord} in ai zir in.`,
                     english: `Learn tapong ${lowerEng}.`,
-                    myanmar: `Tapong ${firstMy} လေ့လာသင်ယူပါ။` }; }  if (["ben hla", "kual hai", "ma kiang", "an taw", "ar ti", "arsa", "an cang kha", "pihuam", "hlai", "hmeh"].includes(lowerWord)) { return { tapong: `Hi ${rawWord} ah a ur ngai si, ei celh ha.`,
+                    myanmar: `Tapong ${firstMy} လေ့လာသင်ယူပါ။`
+                };
+            }
+
+            if (["ben hla", "kual hai", "ma kiang", "an taw", "ar ti", "arsa", "an cang kha", "pihuam", "hlai", "hmeh"].includes(lowerWord)) {
+                return {
+                    tapong: `Hi ${rawWord} ah a ur ngai si, ei celh ha.`,
                     english: `This ${lowerEng} is very delicious, already eaten/finished.`,
                     myanmar: `ဒီ "${firstMy}" က အရမ်းအရသာရှိပြီး စားလို့ပြီးသွားပြီ။`
                 };
@@ -904,7 +937,13 @@
                 return {
                     tapong: `Dang rum le ${rawWord} in in.`,
                     english: `If you are thirsty, drink ${lowerEng}.`,
-                    myanmar: `ရေဆာရင် "${firstMy}" ကို သောက်ပါ။` }; }  if (["nu", "pa", "pasal", "zi", "mipa", "nupang", "naupang", "mi nung", "buai", "huaitu", "pu", "pi", "nau u", "ral", "siangphahrang", "siangpharang nu"].includes(lowerWord)) { return { tapong: `Ka ${lowerWord} ah mi pha ngai si.`,
+                    myanmar: `ရေဆာရင် "${firstMy}" ကို သောက်ပါ။`
+                };
+            }
+
+            if (["nu", "pa", "pasal", "zi", "mipa", "nupang", "naupang", "mi nung", "buai", "huaitu", "pu", "pi", "nau u", "ral", "siangphahrang", "siangpharang nu"].includes(lowerWord)) {
+                return {
+                    tapong: `Ka ${lowerWord} ah mi pha ngai si.`,
                     english: `My ${lowerEng} is a good person.`,
                     myanmar: `ငါ့ရဲ့ "${firstMy}" က အလွန်ကောင်းတဲ့လူ ဖြစ်ပါတယ်။`
                 };
@@ -912,10 +951,23 @@
 
             if (["in", "inn", "tuang in", "biak in", "si zung", "zung", "khua", "khuapui", "ram", "hmun", "um hmun", "lut hmun", "suak hmun"].includes(lowerWord)) {
                 return {
-                    tapong: ` ${rawWord} ah ka om.`, english: `I am at ${lowerEng}.`,
-                    myanmar: `ငါ "${firstMy}" မှာ ရှိတယ်။` }; }  if (["ang ki", "bongbi", "but", "ke zep", "mit ha lang", "halang", "ca uk", "cabuai", "inn, in", "duawr", "sizung", "biak inn", "toh khiang", "dongkham"].includes(lowerWord)) { return { tapong: `Hi ${lowerWord} ah a tiar si.`,
+                    tapong: ` ${rawWord} ah ka om.`,
+                    english: `I am at ${lowerEng}.`,
+                    myanmar: `ငါ "${firstMy}" မှာ ရှိတယ်။`
+                };
+            }
+
+            if (["ang ki", "bongbi", "but", "ke zep", "mit ha lang", "halang", "ca uk", "cabuai", "inn, in", "duawr", "sizung", "biak inn", "toh khiang", "dongkham"].includes(lowerWord)) {
+                return {
+                    tapong: `Hi ${lowerWord} ah a tiar si.`,
                     english: `This ${lowerEng} is new.`,
-                    myanmar: `ဒီ "${firstMy}" က အသစ်ဖြစ်ပါတယ်။` }; }  if (lowerWord.includes("ni") \vert{}\vert{} lowerWord.includes("zarh") \vert{}\vert{} lowerWord.includes("hla") \vert{}\vert{} lowerWord.includes("kum") \vert{}\vert{} ["tu ni", "ni hni", "thaizing", "thaizawh", "zan", "zing pha", "caan", "nazi", "minit", "sekan"].some(w => lowerWord.includes(w))) { return { tapong: `${rawWord} ah hna per hrih ang.`,
+                    myanmar: `ဒီ "${firstMy}" က အသစ်ဖြစ်ပါတယ်။`
+                };
+            }
+
+            if (lowerWord.includes("ni") || lowerWord.includes("zarh") || lowerWord.includes("hla") || lowerWord.includes("kum") || ["tu ni", "ni hni", "thaizing", "thaizawh", "zan", "zing pha", "caan", "nazi", "minit", "sekan"].some(w => lowerWord.includes(w))) {
+                return {
+                    tapong: `${rawWord} ah hna per hrih ang.`,
                     english: `On ${firstEng} I will go to work.`,
                     myanmar: ` "${firstMy}" မှာ အလုပ်သွားမယ်။`
                 };
@@ -923,8 +975,14 @@
 
             if (["hawh", "tlung", "ra", "ra leh", "tlan", "vak", "ding", "to", "zal", "it"].includes(lowerWord)) {
                 return {
-                    tapong: `In ah pha tak in ${lowerWord} in.`, english: `Do ${lowerEng} properly at home.`,
-                    myanmar: `အိမ်မှာ စနစ်တကျ "${firstMy}" ပါ။` }; }  return { tapong: `Hi "${rawWord}" ah Tapong Ai Translator i tah a kim in ngan hak om lai ngua si.`,
+                    tapong: `In ah pha tak in ${lowerWord} in.`,
+                    english: `Do ${lowerEng} properly at home.`,
+                    myanmar: `အိမ်မှာ စနစ်တကျ "${firstMy}" ပါ။`
+                };
+            }
+
+            return {
+                tapong: `Hi "${rawWord}" ah Tapong Ai Translator i tah a kim in ngan hak om lai ngua si.`,
                 english: `This "${rawWord}" has not been written in Tapong Ai Translator.`,
                 myanmar: `ဒီ "${rawWord}" ကို Tapong Ai Translator မှာ ပြီးပြည့်စုံစွာ ရေးသားခြင်းမရှိသေးပါ။`
             };
@@ -940,9 +998,19 @@
 
             let resp = `💬 **Example Usage (3 Languages):**\n\n`;
             resp += `• **Tapong:** ${ex.tapong}\n`;
-            resp += `• **English:** ${ex.english}\n`; resp += `• **Myanmar:** ${ex.myanmar}`;
+            resp += `• **English:** ${ex.english}\n`;
+            resp += `• **Myanmar:** ${ex.myanmar}`;
 
-            appendUserMessage(`${item.tapong}`); setTimeout(() => { appendAiMessage(resp); }, 300); }  function askAiFromSearch() { const query = searchInput.value; switchTab('ai'); sendQuickPrompt(`${query}`);
+            appendUserMessage(`${item.tapong}`);
+            setTimeout(() => {
+                appendAiMessage(resp);
+            }, 300);
+        }
+
+        function askAiFromSearch() {
+            const query = searchInput.value;
+            switchTab('ai');
+            sendQuickPrompt(`${query}`);
         }
 
         function sendQuickPrompt(promptText) {
@@ -1025,4 +1093,61 @@
 
 * **English:** Tapong is a traditional ethnic language spoken by the Tapong community in Myanmar. The Tapong people primarily reside in villages such as Lati, Kulzam, Lungbum, Parte, Simzual, Farkhuam, as well as in plains areas.
 
-* **Myanmar:** တပေါင်ဆိုသည်မှာ မြန်မာနိုင်ငံရှိ တပေါင်လူ့အသိုင်းအဝိုင်း ပြောဆိုကြသော ရိုးရာတိုင်းရင်းသားဘာသာစကား တစ်ခုဖြစ်သည်။ တပေါင်လူမျိုးများသည် Lati, Kulzam, Lungbum, Parte, Simzual, Farkhuam ကဲ့သို့သော ရွာများအပြင် မြေပြန့်ဒေသများတွင်လည်း အဓ
+* **Myanmar:** တပေါင်ဆိုသည်မှာ မြန်မာနိုင်ငံရှိ တပေါင်လူ့အသိုင်းအဝိုင်း ပြောဆိုကြသော ရိုးရာတိုင်းရင်းသားဘာသာစကား တစ်ခုဖြစ်သည်။ တပေါင်လူမျိုးများသည် Lati, Kulzam, Lungbum, Parte, Simzual, Farkhuam ကဲ့သို့သော ရွာများအပြင် မြေပြန့်ဒေသများတွင်လည်း အဓိက နေထိုင်ကြသည်။`;
+                appendAiMessage(q1Response);
+                return;
+            }
+
+            const isQ2 = lower.includes('created') || lower.includes('creator') || lower.includes('developer') || 
+                         lower.includes('ဘယ်သူ') || lower.includes('ဖန်တီး') || lower.includes('who') || lower.includes('a tuah tu');
+
+            if (isQ2) {
+                const q2Response = 
+`🧑‍💻 **Who created this?**
+
+• **English:** Created by Isaiah Cung (Lati / Bualthang).
+• **Myanmar:** Isaiah Cung (Lati / Bualthang) မှ ဖန်တီးပြုလုပ်ထားခြင်းဖြစ်သည်။`;
+                appendAiMessage(q2Response);
+                return;
+            }
+
+            const matchedItem = rawList.find(item => {
+                const t = item.tapong.toLowerCase();
+                const e = item.english.toLowerCase();
+                const m = item.myanmar.toLowerCase();
+                return t === lower || e === lower || m === lower || item.id.toString() === lower;
+            }) || AI_EXTRA_ENTRIES.find(item => {
+                const t = (item.tapong || '').toLowerCase();
+                const e = (item.english || '').toLowerCase();
+                const m = (item.myanmar || '').toLowerCase();
+                return (t && (t === lower || t.includes(lower))) || (e && (e === lower || e.includes(lower))) || (m && (m === lower || m.includes(lower))) || item.id.toString() === lower;
+            });
+
+            if (matchedItem) {
+                const ex = generateNaturalExample(matchedItem);
+                const exactMatchResponse = 
+`💬 **Example Usage (3 Languages):**
+
+• **Tapong:** ${ex.tapong}
+• **English:** ${ex.english}
+• **Myanmar:** ${ex.myanmar}`;
+                
+                appendAiMessage(exactMatchResponse);
+                return;
+            }
+
+            const fallbackResponse = `Sorry, I couldn't find an exact match for "${escapeHtml(rawQuery)}" yet. Try another Tapong, English, or Myanmar word.`;
+            appendAiMessage(fallbackResponse);
+        }
+
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearBtn.classList.add('hidden');
+            renderTable(rawList);
+            searchInput.focus();
+        });
+
+        renderTable(rawList);
+    </script>
+</body>
+</html>

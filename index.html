@@ -17,7 +17,7 @@
     
     <!-- Favicon & Google Search Result Icon Tags -->
     <link rel="icon" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
-    <link rel="shortcut" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
+    <link rel="shortcut icon" type="image/jpeg" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
     <link rel="apple-touch-icon" href="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
     
     <!-- Social Media & Google Preview Meta Tags -->
@@ -147,7 +147,7 @@
                             TAPONG AI TRANSLATOR
                         </h1>
                         <span id="versionBadge" class="text-[11px] leading-tight bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-full font-mono whitespace-nowrap">
-                            v8.9 (299 Words &amp; Strict Context AI)
+                            v9.0 (299 Words &amp; Grammar AI)
                         </span>
                     </div>
                     <p class="text-xs text-slate-400 mt-1">Creator: <span class="text-slate-200 font-medium">Isaiah Cung (Lati / Bualthang)</span></p>
@@ -232,7 +232,7 @@
                                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                             </span>
                         </h3>
-                        <p class="text-xs text-slate-400">Smart Dictionary &amp; Exact Match Assistant</p>
+                        <p class="text-xs text-slate-400">Dictionary, Grammar Rules &amp; Sentence Assistant</p>
                     </div>
                 </div>
                 <button onclick="clearChat()" class="text-xs text-slate-400 hover:text-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-800 hover:bg-slate-800 transition">
@@ -247,6 +247,9 @@
                 <button onclick="sendQuickPrompt('Who created this?')" class="text-xs bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-700/60 px-3 py-1.5 rounded-full transition">
                     👨‍💻 Who created this?
                 </button>
+                <button onclick="sendQuickPrompt('grammar role')" class="text-xs bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-700/60 px-3 py-1.5 rounded-full transition">
+                    📐 Grammar Rules
+                </button>
             </div>
 
             <div id="chatMessages" class="flex-grow overflow-y-auto space-y-4 pr-2 mb-4 text-sm">
@@ -256,13 +259,13 @@
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-none p-3.5 max-w-[85%] text-slate-200 space-y-1.5">
                         <p class="font-medium text-xs text-indigo-400">Tapong AI Assistant</p>
-                        <p class="text-xs md:text-sm">Hello! I am your Tapong AI Assistant. Smart matching is active! Type any word or sentence in Tapong, English, or Myanmar.</p>
+                        <p class="text-xs md:text-sm">Hello! I am your Tapong AI Assistant. You can ask about words, sentences, or <strong>grammar rules</strong> in Tapong, English, or Myanmar.</p>
                     </div>
                 </div>
             </div>
 
             <div class="relative">
-                <input type="text" id="chatInput" placeholder="Ask Tapong AI anything..." onkeydown="if(event.key==='Enter') sendMessage()"
+                <input type="text" id="chatInput" placeholder="Ask Tapong AI (word, sentence, or grammar role)..." onkeydown="if(event.key==='Enter') sendMessage()"
                        class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl py-3 pl-4 pr-12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500">
                 <button onclick="sendMessage()" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition shadow-md">
                     <i class="fa-solid fa-paper-plane text-xs"></i>
@@ -343,7 +346,7 @@
             { id: 1, tapong: "Ai", english: "Speak", myanmar: "ပြော, စကားပြောသည်" },
             { id: 2, tapong: "Ang ki", english: "Shirt", myanmar: "ရှပ်အင်္ကျီ" },
             { id: 3, tapong: "Ar", english: "Chicken", myanmar: "ကြက်" },
-            { id: 4, tapong: "Ar sa", english: "Chicken", myanmar: "ကြက်သား" },
+            { id: 4, tapong: "Ar sa", english: "Chicken curry", myanmar: "ကြက်သား" },
             { id: 5, tapong: "Ar si", english: "Star", myanmar: "ကြယ်" },
             { id: 6, tapong: "Biak in", english: "Church", myanmar: "ဘုရားကျောင်း" },
             { id: 7, tapong: "Biak, Vong", english: "Hold", myanmar: "ကိုင်သည်" },
@@ -658,6 +661,23 @@
             { id: 14, tapong: "in", english: "Singular suffix (means is singular noun)", myanmar: "အနည်းကိန်း ပြသော စကားလုံး" }
         ];
 
+        const TAPONG_GRAMMAR_RULES = [
+            { id: 1, rule: "Base verb unchanged", desc: "ကြိယာ ပုံစံပြောင်းလဲခြင်းမရှိပါ" },
+            { id: 2, rule: "Aspect particle celh ha", desc: "ပြီးစီးမှုကိုပြသော celh ha အသုံး" },
+            { id: 3, rule: "Connector ah", desc: "စကားဆက်အနေဖြင့် ah ကိုသာ သုံးရမည် (hi လုံးဝမသုံးရ)" },
+            { id: 4, rule: "Forbidden words", desc: "tha, iang, mawi များကို တင်းကြပ်စွာ တားမြစ်သည်" },
+            { id: 5, rule: "SOV order", desc: "SOV ဝါကျတည်ဆောက်ပုံ (Subject + Object + Verb)" },
+            { id: 6, rule: "Pronoun alignment", desc: "နာမ်စားများ မှန်ကန်စွာ သုံးစွဲခြင်း (Kei, Nang, A mah)" },
+            { id: 7, rule: "Plural un", desc: "အများကိန်းပြ un နောက်ဆက်" },
+            { id: 8, rule: "Singular in", desc: "အနည်းကိန်းပြ in နောက်ဆက်" },
+            { id: 9, rule: "Question cim", desc: "မေးခွန်းပုံစံ cim အသုံး" },
+            { id: 10, rule: "No hi connector", desc: "hi ကို စကားဆက်အဖြစ် လုံးဝမသုံးရ" },
+            { id: 11, rule: "Pure vocabulary", desc: "သီးသန့်စစ်မှန်သော တပေါင်ဝေါဟာရများ (Falam, Hakha, Mizo မရောရ)" },
+            { id: 12, rule: "Negation ai si tawh", desc: "ငြင်းဆိုချက် ai si tawh" },
+            { id: 13, rule: "Negation ai si ngua", desc: "ငြင်းဆိုချက် ai si ngua" },
+            { id: 14, rule: "Direct refusal ai", desc: "တိုက်ရိုက်ငြင်းပယ်ချက် ai" }
+        ];
+
         let selectedWord = null;
         const tbody = document.getElementById('dictionaryBody');
         const searchInput = document.getElementById('searchInput');
@@ -667,7 +687,7 @@
         const versionBadge = document.getElementById('versionBadge');
 
         if (versionBadge) {
-            versionBadge.textContent = `v8.9 (${rawList.length} Words & Strict Context AI)`;
+            versionBadge.textContent = `v9.0 (${rawList.length} Words & Grammar AI)`;
         }
 
         function renderTable(data) {
@@ -936,7 +956,7 @@
                 return {
                     tapong: `hi ${rawWord} ah inn tah vul tuh in pha si.`,
                     english: `this ${lowerEng} is make a good pet.`,
-                    myanmar: `ဒီ ${firstMy} ဟာ ကောင်းမွန်တဲ့ အိမ်မွေး တိရစ္ဆာန်ဖြစ်ပါတယ်။`
+                    myanmar: `ဒီ ${firstMy} ဟာ ကောင်းမွန်တဲ့ အိမ်မွေး တိရစ္ဆာန်တွေ ဖြစ်ပါတယ်။`
                 };
             }
             
@@ -1110,15 +1130,57 @@
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-none p-3.5 max-w-[85%] text-slate-200 space-y-1.5">
                         <p class="font-medium text-xs text-indigo-400">Tapong AI Assistant</p>
-                        <p class="text-xs md:text-sm">Hello! I am your Tapong AI Assistant. Smart matching is active! Type any word or sentence in Tapong, English, or Myanmar.</p>
+                        <p class="text-xs md:text-sm">Hello! I am your Tapong AI Assistant. You can ask about words, sentences, or <strong>grammar rules</strong> in Tapong, English, or Myanmar.</p>
                     </div>
                 </div>
             `;
         }
 
+        function formatGrammarRulesResponse(filterText = '') {
+            const q = filterText.trim().toLowerCase();
+            const filtered = q
+                ? TAPONG_GRAMMAR_RULES.filter(r =>
+                    r.rule.toLowerCase().includes(q) ||
+                    r.desc.toLowerCase().includes(q) ||
+                    r.id.toString() === q
+                )
+                : TAPONG_GRAMMAR_RULES;
+
+            const listToShow = filtered.length > 0 ? filtered : TAPONG_GRAMMAR_RULES;
+            const lines = listToShow.map(r => `${r.id}. **${r.rule}** — ${r.desc}`);
+
+            return `📐 **Tapong Grammar Rules (တပေါင်သဒ္ဒါစည်းမျဉ်းများ):**\n\n` + lines.join('\n');
+        }
+
         function generateAiResponse(query) {
             const rawQuery = query.trim();
             const lower = rawQuery.toLowerCase();
+
+            const isGrammarQuestion =
+                lower.includes('grammar') ||
+                lower.includes('role') ||
+                lower.includes('rule') ||
+                lower.includes('သဒ္ဒါ') ||
+                lower.includes('စည်းမျဉ်း') ||
+                lower.includes('connector') ||
+                lower.includes('celh ha') ||
+                lower.includes('sov');
+
+            if (isGrammarQuestion) {
+                let specificFilter = '';
+                if (lower.includes('connector') || lower.includes('ah') || lower.includes('hi')) {
+                    specificFilter = 'connector';
+                } else if (lower.includes('celh ha')) {
+                    specificFilter = 'celh ha';
+                } else if (lower.includes('sov')) {
+                    specificFilter = 'sov';
+                } else if (lower.includes('forbid') || lower.includes('tha') || lower.includes('iang') || lower.includes('mawi')) {
+                    specificFilter = 'forbidden';
+                }
+
+                appendAiMessage(formatGrammarRulesResponse(specificFilter));
+                return;
+            }
 
             const isQ1 = (
                 lower.includes('what is tapong') || 
@@ -1190,7 +1252,7 @@
                 return;
             }
 
-            const fallbackResponse = `Sorry, I couldn't find an exact match for "${rawQuery}" yet. Try another Tapong, English, or Myanmar word.`;
+            const fallbackResponse = `Sorry, I couldn't find an exact match for "${rawQuery}" yet. Try another Tapong, English, or Myanmar word, or ask about "grammar role".`;
             appendAiMessage(fallbackResponse);
         }
 

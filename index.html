@@ -5,7 +5,7 @@
     <meta name="google-site-verification" content="Rekv01tTLNo73l6WyqvR4bE2fLX4GzXIObZFI-o9HlE" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tapong AI Translator &amp; Dictionary — Pure Tapong Language</title>
-    <meta name="description" content="Official Tapong AI Translator and Dictionary with 296+ pure Tapong ethnic language words, English and Myanmar translations, audio pronunciation, and AI Q&A assistant. Created by Isaiah Cung.">
+    <meta name="description" content="Official Tapong AI Translator and Dictionary with 297+ pure Tapong ethnic language words, English and Myanmar translations, audio pronunciation, and AI Q&A assistant. Created by Isaiah Cung.">
     <meta name="keywords" content="Tapong language, Tapong dictionary, Tapong translator, pure Tapong vocabulary, not Falam, not Hakha, not Mizo, Isaiah Cung, Tapong AI, Hawh, Lati, Bualthang">
     <meta name="author" content="Isaiah Cung">
     <meta name="application-name" content="Tapong AI Translator">
@@ -25,7 +25,7 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="my_MM">
     <meta property="og:title" content="Tapong AI Translator &amp; Dictionary">
-    <meta property="og:description" content="Official Tapong AI Translator &amp; Dictionary (296+ words). Pure Tapong ethnic language vocabulary, independent of Falam, Hakha, or Mizo. Created by Isaiah Cung.">
+    <meta property="og:description" content="Official Tapong AI Translator &amp; Dictionary (297+ words). Pure Tapong ethnic language vocabulary, independent of Falam, Hakha, or Mizo. Created by Isaiah Cung.">
     <meta property="og:image" content="https://tapong-ai-translator.vercel.app/IMG_6152.jpeg">
     <meta property="og:url" content="https://tapong-ai-translator.vercel.app/">
     <meta property="og:type" content="website">
@@ -52,7 +52,7 @@
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "All",
           "inLanguage": ["tap", "en", "my"],
-          "description": "Official Tapong AI Translator and Dictionary featuring 296+ pure Tapong ethnic language vocabulary entries with English and Myanmar translations.",
+          "description": "Official Tapong AI Translator and Dictionary featuring 297+ pure Tapong ethnic language vocabulary entries with English and Myanmar translations.",
           "image": "https://tapong-ai-translator.vercel.app/IMG_6152.jpeg",
           "author": {
             "@type": "Person",
@@ -147,7 +147,7 @@
                             TAPONG AI TRANSLATOR
                         </h1>
                         <span id="versionBadge" class="text-[11px] leading-tight bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-full font-mono whitespace-nowrap">
-                            v8.8 (296 Words &amp; Strict Context AI)
+                            v8.8 (297 Words &amp; Strict Context AI)
                         </span>
                     </div>
                     <p class="text-xs text-slate-400 mt-1">Creator: <span class="text-slate-200 font-medium">Isaiah Cung (Lati / Bualthang)</span></p>
@@ -159,7 +159,7 @@
                 <button id="navDictBtn" onclick="switchTab('dictionary')" class="flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 bg-blue-600 text-white shadow-md flex items-center justify-center gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-book"></i>
                     <span>Dictionary</span>
-                    <span class="ml-0.5 px-2 py-0.5 text-[10px] leading-none bg-black/25 rounded-full font-mono" id="entryCount">296</span>
+                    <span class="ml-0.5 px-2 py-0.5 text-[10px] leading-none bg-black/25 rounded-full font-mono" id="entryCount">297</span>
                 </button>
                 <button id="navAiBtn" onclick="switchTab('ai')" class="flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-robot text-indigo-400"></i>
@@ -201,13 +201,39 @@
                             </tr>
                         </thead>
                         <tbody id="dictionaryBody" class="divide-y divide-slate-800/60 text-sm text-slate-200 font-normal">
+                            <!-- Static entries for Google Search indexing (replaced dynamically on JS load) -->
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">1</td><td class="py-3.5 px-4 font-semibold text-blue-300">Ai</td><td class="py-3.5 px-4 text-slate-200">Speak</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ပြော, စကားပြောသည်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">2</td><td class="py-3.5 px-4 font-semibold text-blue-300">Ang ki</td><td class="py-3.5 px-4 text-slate-200">Shirt</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ရှပ်အင်္ကျီ</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">3</td><td class="py-3.5 px-4 font-semibold text-blue-300">Ar</td><td class="py-3.5 px-4 text-slate-200">Chicken</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ကြက်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">6</td><td class="py-3.5 px-4 font-semibold text-blue-300">Biak in</td><td class="py-3.5 px-4 text-slate-200">Church</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ဘုရားကျောင်း</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">10</td><td class="py-3.5 px-4 font-semibold text-blue-300">Buam</td><td class="py-3.5 px-4 text-slate-200">Help</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ကူညီသည်, ဖေးမသည်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">14</td><td class="py-3.5 px-4 font-semibold text-blue-300">Ca uk</td><td class="py-3.5 px-4 text-slate-200">Book</td><td class="py-3.5 px-4 text-emerald-300 font-medium">စာအုပ်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">23</td><td class="py-3.5 px-4 font-semibold text-blue-300">Ei</td><td class="py-3.5 px-4 text-slate-200">Eat</td><td class="py-3.5 px-4 text-emerald-300 font-medium">စားသည်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">29</td><td class="py-3.5 px-4 font-semibold text-blue-300">Hawh</td><td class="py-3.5 px-4 text-slate-200">Go</td><td class="py-3.5 px-4 text-emerald-300 font-medium">သွားသည်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">32</td><td class="py-3.5 px-4 font-semibold text-blue-300">Hlai</td><td class="py-3.5 px-4 text-slate-200">Food</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ထမင်း</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">37</td><td class="py-3.5 px-4 font-semibold text-blue-300">Hming</td><td class="py-3.5 px-4 text-slate-200">Name</td><td class="py-3.5 px-4 text-emerald-300 font-medium">နာမည်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">49</td><td class="py-3.5 px-4 font-semibold text-blue-300">In</td><td class="py-3.5 px-4 text-slate-200">Drink</td><td class="py-3.5 px-4 text-emerald-300 font-medium">သောက်သည်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">50</td><td class="py-3.5 px-4 font-semibold text-blue-300">In, inn</td><td class="py-3.5 px-4 text-slate-200">House, home</td><td class="py-3.5 px-4 text-emerald-300 font-medium">အိမ်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">52</td><td class="py-3.5 px-4 font-semibold text-blue-300">It hnak</td><td class="py-3.5 px-4 text-slate-200">Love, Kindness, Mercy</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ချစ်ခြင်း, မေတ္တာ</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">59</td><td class="py-3.5 px-4 font-semibold text-blue-300">Khua</td><td class="py-3.5 px-4 text-slate-200">Village</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ရွာ</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">96</td><td class="py-3.5 px-4 font-semibold text-blue-300">Na ann ing</td><td class="py-3.5 px-4 text-slate-200">Appropriate, Thank You</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ကျေးဇူးတင်ပါသည်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">114</td><td class="py-3.5 px-4 font-semibold text-blue-300">Nu, nu nu</td><td class="py-3.5 px-4 text-slate-200">Mother, Mommy</td><td class="py-3.5 px-4 text-emerald-300 font-medium">အမေ, မိခင်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">129</td><td class="py-3.5 px-4 font-semibold text-blue-300">Pa, pa pa</td><td class="py-3.5 px-4 text-slate-200">Father, Daddy</td><td class="py-3.5 px-4 text-emerald-300 font-medium">အဖေ, ဖခင်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">132</td><td class="py-3.5 px-4 font-semibold text-blue-300">Pathian</td><td class="py-3.5 px-4 text-slate-200">God</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ဘုရား</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">137</td><td class="py-3.5 px-4 font-semibold text-blue-300">Ra</td><td class="py-3.5 px-4 text-slate-200">Come</td><td class="py-3.5 px-4 text-emerald-300 font-medium">လာသည်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">149</td><td class="py-3.5 px-4 font-semibold text-blue-300">Rual pui</td><td class="py-3.5 px-4 text-slate-200">Friend</td><td class="py-3.5 px-4 text-emerald-300 font-medium">သူငယ်ချင်း</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">174</td><td class="py-3.5 px-4 font-semibold text-blue-300">Ti</td><td class="py-3.5 px-4 text-slate-200">Water</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ရေ</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">183</td><td class="py-3.5 px-4 font-semibold text-blue-300">Uan</td><td class="py-3.5 px-4 text-slate-200">Language</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ဘာသာစကား</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">199</td><td class="py-3.5 px-4 font-semibold text-blue-300">Zing pha</td><td class="py-3.5 px-4 text-slate-200">Good morning</td><td class="py-3.5 px-4 text-emerald-300 font-medium">မင်္ဂလာမနက်ခင်းပါ</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">272</td><td class="py-3.5 px-4 font-semibold text-blue-300">Zir</td><td class="py-3.5 px-4 text-slate-200">Learn</td><td class="py-3.5 px-4 text-emerald-300 font-medium">သင်ယူသည်, လေ့လာသည်</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
+                            <tr><td class="py-3.5 px-4 text-center text-slate-500 font-mono text-xs">297</td><td class="py-3.5 px-4 font-semibold text-blue-300">Thuan thu</td><td class="py-3.5 px-4 text-slate-200">History</td><td class="py-3.5 px-4 text-emerald-300 font-medium">ပုံပြင်,သမိုင်း</td><td class="py-3.5 px-4 text-center text-slate-500"></td></tr>
                         </tbody>
                     </table>
                 </div>
                 
                 <div id="noResults" class="hidden p-8 text-center text-slate-400 space-y-3">
                     <i class="fa-regular fa-face-frown text-4xl text-slate-500"></i>
-                    <p class="text-sm">No dictionary entries found for your search.</p>
+                    <p id="noResultsText" class="text-sm">No dictionary entries found for your search.</p>
                     <button onclick="askAiFromSearch()" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600/30 border border-indigo-500/40 hover:bg-indigo-600/50 text-indigo-300 text-xs font-medium rounded-xl transition">
                         <i class="fa-solid fa-sparkles"></i>
                         <span>Ask Tapong AI Q&amp;A Assistant instead?</span>
@@ -635,7 +661,7 @@
             { id: 294, tapong: "Sia, pha ngua, hnuan", english: "Bad, no good, broken", myanmar: "မကောင်းသော, ပျက်စီးသော" },
             { id: 295, tapong: "Pa", english: "Men", myanmar: "အမျိုးသား" },
             { id: 296, tapong: "Nu", english: "Women", myanmar: "အမျိုးသမီး" },
-            { id: 297, tapong: "Thuan thu", english: "History", myanmar: "ပုံပြင်,သမိုင်း" },
+            { id: 297, tapong: "Thuan thu", english: "History", myanmar: "ပုံပြင်,သမိုင်း" }
         ];
 
         // AI ASSISTANT SENTENCE & GRAMMAR CONTEXT — NOT SHOWN IN DICTIONARY TABLE
@@ -686,6 +712,13 @@
         function renderTable(data) {
             tbody.innerHTML = '';
             if (data.length === 0) {
+                const currentQuery = searchInput.value.trim();
+                const noResultsText = document.getElementById('noResultsText');
+                if (noResultsText) {
+                    noResultsText.textContent = currentQuery
+                        ? `No dictionary entries found for "${currentQuery}".`
+                        : 'No dictionary entries found for your search.';
+                }
                 noResults.classList.remove('hidden');
             } else {
                 noResults.classList.add('hidden');
@@ -770,7 +803,6 @@
                 gainNode.gain.value = 2.0; // 200% volume boost
                 gainNode.connect(ctx.destination);
 
-                // Keep a silent media/audio path active so mobile media channel stays engaged
                 const osc = ctx.createOscillator();
                 const silentGain = ctx.createGain();
                 silentGain.gain.value = 0.0001;
@@ -783,7 +815,7 @@
             }
 
             if (window.__tapongGainNode) {
-                window.__tapongGainNode.gain.value = 2.0; // 200% boost
+                window.__tapongGainNode.gain.value = 2.0;
             }
 
             if (window.__tapongAudioCtx.state === 'suspended') {
@@ -1149,20 +1181,15 @@
                 return;
             }
 
-            const matchedItem = rawList.find(item => {
+            const matchedWord = rawList.find(item => {
                 const t = item.tapong.toLowerCase();
                 const e = item.english.toLowerCase();
                 const m = item.myanmar.toLowerCase();
                 return t === lower || e === lower || m === lower || item.id.toString() === lower;
-            }) || AI_EXTRA_ENTRIES.find(item => {
-                const t = (item.tapong || '').toLowerCase();
-                const e = (item.english || '').toLowerCase();
-                const m = (item.myanmar || '').toLowerCase();
-                return (t && (t === lower || t.includes(lower))) || (e && (e === lower || e.includes(lower))) || (m && (m === lower || m.includes(lower))) || item.id.toString() === lower;
             });
 
-            if (matchedItem) {
-                const ex = generateNaturalExample(matchedItem);
+            if (matchedWord) {
+                const ex = generateNaturalExample(matchedWord);
                 const exactMatchResponse = 
 `💬 **Example Usage (3 Languages):**
 
@@ -1171,6 +1198,25 @@
 • **Myanmar:** ${ex.myanmar}`;
                 
                 appendAiMessage(exactMatchResponse);
+                return;
+            }
+
+            const matchedExtra = AI_EXTRA_ENTRIES.find(item => {
+                const t = (item.tapong || '').toLowerCase();
+                const e = (item.english || '').toLowerCase();
+                const m = (item.myanmar || '').toLowerCase();
+                return (t && (t === lower || t.includes(lower))) || (e && (e === lower || e.includes(lower))) || (m && (m === lower || m.includes(lower)));
+            });
+
+            if (matchedExtra) {
+                const extraResponse = 
+`💬 **Sentence & Grammar Match (3 Languages):**
+
+• **Tapong:** ${matchedExtra.tapong}
+• **English:** ${matchedExtra.english}
+• **Myanmar:** ${matchedExtra.myanmar}`;
+                
+                appendAiMessage(extraResponse);
                 return;
             }
 

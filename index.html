@@ -661,7 +661,9 @@
             { id: 294, tapong: "Sia, pha ngua, hnuan", english: "Bad, no good, broken", myanmar: "မကောင်းသော, ပျက်စီးသော" },
             { id: 295, tapong: "Pa", english: "Men", myanmar: "အမျိုးသား" },
             { id: 296, tapong: "Nu", english: "Women", myanmar: "အမျိုးသမီး" },
-            { id: 297, tapong: "Thuan thu", english: "History", myanmar: "ပုံပြင်,သမိုင်း" }
+            { id: 297, tapong: "Thuan thu", english: "History", myanmar: "ပုံပြင်,သမိုင်း" },
+            { id: 298, tapong: "kualpaw sa", english: "Beef", myanmar: "အမဲသား" },
+            { id: 299, tapong: "vawk sa", english: "Pork", myanmar: "ဝက်သား" }
         ];
 
         // AI ASSISTANT SENTENCE & GRAMMAR CONTEXT — NOT SHOWN IN DICTIONARY TABLE
@@ -975,9 +977,17 @@
                 return {
                     tapong: `hi ${rawWord} ah inn tah vul tuh in pha si.`,
                     english: `this ${lowerEng} is make a good pet.`,
-                    myanmar: `ဒီ "${firstMy}" ဟာ ကောင်းမွန်တဲ့ အိမ်မွေး တိရစ္ဆာန်တွေ ဖြစ်ပါတယ်။`
+                    myanmar: `ဒီ ${firstMy} ဟာ ကောင်းမွန်တဲ့ အိမ်မွေး တိရစ္ဆာန်တွေ ဖြစ်ပါတယ်။`
                 };
             }
+            
+            if (["ar sa", "vawk sa", "ar ti", "kualpaw sa"].includes(lowerWord)) {
+                return {
+                    tapong: 'Hi ${rawWord} keu ah a ur ngai si.`,
+                    english: 'This ${lowerEng} fried is very delicious.`,
+                    myanmar: 'ဒီ ${firstMy} ကြော်ဟာ အရမ်းအရသာရှိတယ်။`
+            };
+        }
             
             if (["ai"].includes(lowerWord)) {
                 return {

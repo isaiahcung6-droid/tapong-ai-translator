@@ -147,7 +147,7 @@
                             TAPONG AI TRANSLATOR
                         </h1>
                         <span id="versionBadge" class="text-[11px] leading-tight bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-full font-mono whitespace-nowrap">
-                            v9.2 (299 Words &amp; Grammar AI)
+                            v9.2 (300 Words &amp; Grammar AI)
                         </span>
                     </div>
                     <p class="text-xs text-slate-400 mt-1">Creator: <span class="text-slate-200 font-medium">Isaiah Cung (Lati / Bualthang)</span></p>
@@ -159,7 +159,7 @@
                 <button id="navDictBtn" onclick="switchTab('dictionary')" class="flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 bg-blue-600 text-white shadow-md flex items-center justify-center gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-book"></i>
                     <span>Dictionary</span>
-                    <span class="ml-0.5 px-2 py-0.5 text-[10px] leading-none bg-black/25 rounded-full font-mono" id="entryCount">299</span>
+                    <span class="ml-0.5 px-2 py-0.5 text-[10px] leading-none bg-black/25 rounded-full font-mono" id="entryCount">300</span>
                 </button>
                 <button id="navAiBtn" onclick="switchTab('ai')" class="flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-robot text-indigo-400"></i>
@@ -620,7 +620,7 @@
             { id: 250, tapong: "Dongkham", english: "Door, window", myanmar: "တံခါး, ပြတင်းပေါက်" },
             { id: 251, tapong: "Sung ah", english: "Inside, in", myanmar: "အထဲမှာ" },
             { id: 252, tapong: "Var", english: "Light", myanmar: "အလင်း" },
-            { id: 253, tapong: "Phiat", english: "Clean", myanmar: "သန့်စင်သည်, သစ်သည်" },
+            { id: 253, tapong: "Phiat", english: "Clean", myanmar: "သန့်စင်သည်, သစ်သည်" },
             { id: 254, tapong: "Hei tah", english: "here, here is", myanmar: "ဒီမှာ" },
             { id: 255, tapong: "na suak hmun khua", english: "Native Land", myanmar: "မွေးရပ်မြေ" },
             { id: 256, tapong: "in ah ka tlung", english: "I am going home", myanmar: "အိမ်ပြန်သည်" },
@@ -667,7 +667,7 @@
             { id: 297, tapong: "Thuan thu", english: "History", myanmar: "ပုံပြင်,သမိုင်း" },
             { id: 298, tapong: "kualpaw sa", english: "Beef", myanmar: "အမဲသား" },
             { id: 299, tapong: "vawk sa", english: "Pork", myanmar: "ဝက်သား" },
-            { id: 300, tapong: "som", english: "Wash", myanmar: "ဆေး, ဆေးကြောသည်။ }
+            { id: 300, tapong: "som", english: "Wash", myanmar: "ဆေး, ဆေးကြောသည်။" }
         ];
 
         const AI_EXTRA_ENTRIES = [
@@ -991,13 +991,14 @@
                     tapong: `na hmai phiat in.`,
                     english: `Wash your face.`,
                     myanmar: `မျက်နှာသစ်ပါ။`
+                };
+            }
 
-           if (["som"].includes(lowerWord)) {
-                    return {
-                        tapong: 'na kut ${rawWord} in.',
-                        english: ${lowerEng} your hand.',
-                        myanmar: 'မင်းရဲ့လက်တွေ ${firstMy} ပါ။'
-                    
+            if (["som"].includes(lowerWord)) {
+                return {
+                    tapong: `na kut ${rawWord} in.`,
+                    english: `${lowerEng} your hand.`,
+                    myanmar: `မင်းရဲ့လက်တွေ ${firstMy} ပါ။`
                 };
             }
 
@@ -1033,7 +1034,7 @@
                 };
             }
 
-            if (["ben hla", "kual hai", "ma kiang", "an taw", "ar ti", "arsa", "an cang kha", "pihuam", "hlai", "hmeh"].includes(lowerWord)) {
+            if (["ben hla", "kual hai", "ma kiang", "an taw", "ar ti", "ar sa", "an cang kha", "pihuam", "hlai", "hmeh"].includes(lowerWord)) {
                 return {
                     tapong: `Hi ${rawWord} ah a ur ngai si, ei celh ha.`,
                     english: `This ${lowerEng} is very delicious, already eaten/finished.`,

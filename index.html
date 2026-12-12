@@ -896,24 +896,29 @@
             const lowerEng = firstEng.toLowerCase();
             const firstMy = (item.myanmar || '').split(/[,/]/)[0].trim();
 
-            if (lowerWord === "var" || lowerWord === "hla pui") return { tapong: `hla pui var ngai si.`, english: `The moonlight shines brightly.`, myanmar: `လရောင်ထိန်လင်းသည် (hla pui var ngai)။` };
-            if (lowerWord === "phiat") return { tapong: `na hmai phiat in.`, english: `Wash your face.`, myanmar: `မျက်နှာသစ်ပါ (na hmai phiat in)။` };
-            if (["ar", "vok", "kualpaw", "vaw no", "ui co"].includes(lowerWord)) return { tapong: `hi ${rawWord} ah inn tah vul tuh in pha si.`, english: `this ${lowerEng} is make a good pet.`, myanmar: `ဒီ ${firstMy} ဟာ ကောင်းမွန်တဲ့ အိမ်မွေး တိရစ္ဆာန်တွေ ဖြစ်ပါတယ်။` };
-            if (["ar sa", "vawk sa", "kualpaw sa"].includes(lowerWord)) return { tapong: `Hi ${rawWord} keu ah a ur ngai si.`, english: `This ${lowerEng} fried is very delicious.`, myanmar: `ဒီ ${firstMy} ကြော်ဟာ အရမ်းအရသာရှိတယ်။` };
-            if (["ai"].includes(lowerWord)) return { tapong: `Tapong ${rawWord} zir in.`, english: `Learn how to ${lowerEng} like tapong.`, myanmar: `Tapong လို ${firstMy} တတ်အောင်သင်ပါ။` };
-            if (["uan"].includes(lowerWord)) return { tapong: `Tapong ${rawWord} in ai zir in.`, english: `Learn the tapong ${lowerEng}.`, myanmar: `Tapong ${firstMy} လေ့လာသင်ယူပါ။` };
-            if (["ben hla", "kual hai", "ma kiang", "an taw", "ar ti", "arsa", "an cang kha", "pihuam", "hlai", "hmeh"].includes(lowerWord)) return { tapong: `Hi ${rawWord} ah a ur ngai si, ei celh ha.`, english: `This ${lowerEng} is very delicious, already eaten/finished.`, myanmar: `ဒီ "${firstMy}" က အရမ်းအရသာရှိပြီး စားလို့ပြီးသွားပြီ။` };
-            if (["ti", "zu"].includes(lowerWord)) return { tapong: `Dang rum le ${rawWord} in in.`, english: `If you are thirsty, drink ${lowerEng}.`, myanmar: `ရေဆာရင် "${firstMy}" ကို သောက်ပါ။` };
-            if (["nu", "pa", "pasal", "zi", "mipa", "nupang", "naupang", "mi nung", "buai", "huaitu", "pu", "pi", "nau u", "ral", "siangphahrang", "siangpharang nu"].includes(lowerWord)) return { tapong: `Ka ${lowerWord} ah mi pha ngai si.`, english: `My ${lowerEng} is a good person.`, myanmar: `ငါ့ရဲ့ "${firstMy}" က အလွန်ကောင်းတဲ့လူ ဖြစ်ပါတယ်။` };
-            if (["in", "inn", "tuang in", "biak in", "si zung", "zung", "khua", "khuapui", "ram", "hmun", "um hmun", "lut hmun", "suak hmun"].includes(lowerWord)) return { tapong: `${rawWord} ah ka om.`, english: `I am at ${lowerEng}.`, myanmar: `ငါ "${firstMy}" မှာ ရှိတယ်။` };
-            if (["ang ki", "bongbi", "but", "ke zep", "mit ha lang", "halang", "ca uk", "cabuai", "inn, in", "duawr", "sizung", "biak inn", "toh khiang", "dongkham"].includes(lowerWord)) return { tapong: `Hi ${lowerWord} ah a tiar si.`, english: `This ${lowerEng} is new.`, myanmar: `ဒီ "${firstMy}" က အသစ်ဖြစ်ပါတယ်။` };
-            if (lowerWord.includes("ni") || lowerWord.includes("zarh") || lowerWord === "hla" || lowerWord.includes("kum") || ["tu ni", "ni hni", "thaizing", "thaizawh", "zan", "zing pha", "caan", "nazi", "minit", "sekan"].some(w => lowerWord.includes(w))) return { tapong: `${rawWord} ah hna per hrih ang.`, english: `On ${firstEng} I will go to work.`, myanmar: `"${firstMy}" မှာ အလုပ်သွားမယ်။` };
-            if (["hawh", "tlung", "ra", "ra leh", "tlan", "vak", "ding", "to", "zal", "it"].includes(lowerWord)) return { tapong: `In ah pha tak in ${lowerWord} in.`, english: `Do ${lowerEng} properly at home.`, myanmar: `အိမ်မှာ စနစ်တကျ "${firstMy}" ပါ။` };
+            if (lowerWord === "var" || lowerWord === "hla pui") {
+                return { tapong: `hla pui var ngai si.`, english: `The moonlight shines brightly.`, myanmar: `လရောင်ထိန်လင်းသည် (hla pui var ngai)။` };
+            }
+            if (lowerWord === "phiat") {
+                return { tapong: `na hmai phiat in.`, english: `Wash your face.`, myanmar: `မျက်နှာသစ်ပါ (na hmai phiat in)။` };
+            }
+            if (lowerWord === "hawh") {
+                return { tapong: `Inn ah ka hawh.`, english: `I am going home.`, myanmar: `ငါ အိမ်သွားနေတယ်။` };
+            }
+            if (lowerWord === "ra") {
+                return { tapong: `Hei tah ra in.`, english: `Come here.`, myanmar: `ဒီကို လာပါ။` };
+            }
+            if (lowerWord === "ei") {
+                return { tapong: `Hlai ei ha cim?`, english: `Have you eaten?`, myanmar: `ထမင်းစားပြီးပြီလား။` };
+            }
+            if (lowerWord === "in") {
+                return { tapong: `Ti in in.`, english: `Drink water.`, myanmar: `ရေသောက်ပါ။` };
+            }
 
             return {
-                tapong: `Hi "${rawWord}" ah Tapong Ai Translator i tah a kim in ngan hak om lai ngua si.`,
-                english: `This "${rawWord}" has not been written in Tapong Ai Translator.`,
-                myanmar: `ဒီ "${rawWord}" ကို Tapong Ai Translator မှာ ပြီးပြည့်စုံစွာ ရေးသားခြင်းမရှိသေးပါ။`
+                tapong: `${rawWord} — ${firstEng}.`,
+                english: `${firstEng} (${rawWord}).`,
+                myanmar: `${firstMy} (${rawWord})။`
             };
         }
 

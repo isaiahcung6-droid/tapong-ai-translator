@@ -620,7 +620,7 @@
             { id: 250, tapong: "Dongkham", english: "Door, window", myanmar: "တံခါး, ပြတင်းပေါက်" },
             { id: 251, tapong: "Sung ah", english: "Inside, in", myanmar: "အထဲမှာ" },
             { id: 252, tapong: "Var", english: "Light", myanmar: "အလင်း" },
-            { id: 253, tapong: "Phiat", english: "Clean, wash", myanmar: "ဆေးကြောသည်, သစ်သည်" },
+            { id: 253, tapong: "Phiat", english: "Clean", myanmar: "သန့်စင်သည်, သစ်သည်" },
             { id: 254, tapong: "Hei tah", english: "here, here is", myanmar: "ဒီမှာ" },
             { id: 255, tapong: "na suak hmun khua", english: "Native Land", myanmar: "မွေးရပ်မြေ" },
             { id: 256, tapong: "in ah ka tlung", english: "I am going home", myanmar: "အိမ်ပြန်သည်" },
@@ -666,7 +666,8 @@
             { id: 296, tapong: "Nu", english: "Women", myanmar: "အမျိုးသမီး" },
             { id: 297, tapong: "Thuan thu", english: "History", myanmar: "ပုံပြင်,သမိုင်း" },
             { id: 298, tapong: "kualpaw sa", english: "Beef", myanmar: "အမဲသား" },
-            { id: 299, tapong: "vawk sa", english: "Pork", myanmar: "ဝက်သား" }
+            { id: 299, tapong: "vawk sa", english: "Pork", myanmar: "ဝက်သား" },
+            { id: 300, tapong: "som", english: "Wash", myanmar: "ဆေး, ဆေးကြောသည်။ }
         ];
 
         const AI_EXTRA_ENTRIES = [
@@ -989,7 +990,14 @@
                 return {
                     tapong: `na hmai phiat in.`,
                     english: `Wash your face.`,
-                    myanmar: `မျက်နှာသစ်ပါ (na hmai phiat in)။`
+                    myanmar: `မျက်နှာသစ်ပါ။`
+
+           if (["som"].includes(lowerWord)) {
+                    return {
+                        tapong: 'na kut ${rawWord} in.',
+                        english: ${lowerEng} your hand.',
+                        myanmar: 'မင်းရဲ့လက်တွေ ${firstMy} ပါ။'
+                    
                 };
             }
 

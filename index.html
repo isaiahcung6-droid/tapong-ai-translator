@@ -1064,13 +1064,21 @@
                 };
             }
 
-            if (["ti", "zu"].includes(lowerWord)) {
+            if (["ti"].includes(lowerWord)) {
                 return {
                     tapong: `Dang rum le ${rawWord} in in.`,
                     english: `If you are thirsty, drink ${lowerEng}.`,
                     myanmar: `ရေဆာရင် "${firstMy}" ကို သောက်ပါ။`
                 };
             }
+
+            if (["zu"]. includes(lowerWord)) {
+                return {
+                    tapong: '${rawWord} in ah pha ngua si.`,
+                    english: 'drinking ${lowerEng} is not a good thing.`,
+                    myanmar: 'အ "${firstMy}" သောက်တာကောင်းတဲ့အရာမဟုတ်ဘူး။'
+            };
+        }
 
             if (["nu", "pa", "pasal", "zi", "mipa", "nupang", "naupang", "mi nung", "buai", "huaitu", "pu", "pi", "nau u", "ral", "siangphahrang", "siangpharang nu"].includes(lowerWord)) {
                 return {

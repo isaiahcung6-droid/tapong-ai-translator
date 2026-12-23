@@ -907,7 +907,8 @@
                     const pronouncedTapong = rawTapong
                         .replace(/\bAi\b/gi, "eye")
                         .replace(/\bAr\b/gi, "err")
-                        .replace(/\bSa\b/gi, "sar");
+                        .replace(/\bSa\b/gi, "sar")
+                        .replace(/\bSi\b/gi, "shi");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {

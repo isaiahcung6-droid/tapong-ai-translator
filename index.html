@@ -174,7 +174,7 @@
             <div class="custom-glass rounded-2xl p-4 md:p-5 shadow-xl">
                 <div class="relative mb-2">
                     <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" id="searchInput" placeholder="Search Tapong, English, or Myanmar..." 
+                    <input type="text" id="searchInput" placeholder="Search Tapong, English, Myanmar, or grammar..." 
                            class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl py-3.5 pl-11 pr-10 text-sm md:text-base text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all shadow-inner">
                     <button id="clearBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
                         <i class="fa-solid fa-xmark"></i>
@@ -212,6 +212,15 @@
                     </button>
                 </div>
             </div>
+
+            <!-- SECTION 3: HIDDEN BY DEFAULT, SHOWN ONLY WHEN SEARCHED -->
+            <section id="grammarReference" aria-label="Tapong Grammar Rules" class="hidden custom-glass rounded-2xl p-4 md:p-5 shadow-xl border border-slate-800/80 text-xs text-slate-300 space-y-2">
+                <h2 class="text-sm font-bold text-white">Tapong Grammar Rules &amp; Code Reference (တပေါင်သဒ္ဒါစည်းမျဉ်းများ)</h2>
+                <p class="text-slate-400">
+                    Pure Tapong grammar rules by Isaiah Cung. Use <code class="text-blue-300">ah</code> as connector (avoid <code class="text-red-300">tha, iang, mawi</code>; do not mix Falam, Hakha, or Mizo).
+                </p>
+                <ul id="grammarRuleList" class="grid grid-cols-1 md:grid-cols-2 gap-1.5 list-disc list-inside text-slate-300"></ul>
+            </section>
         </div>
 
         <!-- SECTION 2: AI Q&A ASSISTANT VIEW -->
@@ -269,31 +278,6 @@
                 </button>
             </div>
         </div>
-
-        <!-- SECTION 3: VISIBLE REFERENCE FOR SEARCH ENGINES & AI -->
-        <section id="grammarReference" aria-label="Tapong Grammar Rules" class="custom-glass rounded-2xl p-4 md:p-5 shadow-xl border border-slate-800/80 text-xs text-slate-300 space-y-2">
-            <h2 class="text-sm font-bold text-white">Tapong Grammar Rules &amp; Code Reference (တပေါင်သဒ္ဒါစည်းမျဉ်းများ)</h2>
-            <p class="text-slate-400">
-                Pure Tapong grammar rules by Isaiah Cung. Use <code class="text-blue-300">ah</code> as connector (avoid <code class="text-red-300">tha, iang, mawi</code>; do not mix Falam, Hakha, or Mizo).
-            </p>
-            <ul class="grid grid-cols-1 md:grid-cols-2 gap-1.5 list-disc list-inside text-slate-300">
-                <li>1. Base verb unchanged — ကြိယာ ပုံစံပြောင်းလဲခြင်းမရှိပါ</li>
-                <li>2. Aspect particle celh ha — ပြီးစီးမှုကိုပြသော celh ha အသုံး</li>
-                <li>3. Connector ah — စကားဆက်အနေဖြင့် ah ကိုသာ သုံးရမည် (hi တစ်ခါတစ်လေအခြေနေအရသုံးသည်)</li>
-                <li>4. Forbidden words — tha, iang, mawi များကို တင်းကြပ်စွာ တားမြစ်သည်</li>
-                <li>5. SOV order — SOV ဝါကျတည်ဆောက်ပုံ (Subject + Object + Verb)</li>
-                <li>6. Pronoun alignment — နာမ်စားများ မှန်ကန်စွာ သုံးစွဲခြင်း (Kei, kei mah, kan, kan mah, Nan mah, Nang, nang mah A mah)</li>
-                <li>7. Plural un — အများကိန်းပြ un နောက်ဆက်</li>
-                <li>8. Singular in — အနည်းကိန်းပြ in နောက်ဆက်</li>
-                <li>9. Question cim — မေးခွန်းပုံစံ cim အသုံး</li>
-                <li>10. No hi connector — hi ကို စကားဆက်အဖြစ် အခြေအနေအရ</li>
-                <li>11. Pure vocabulary — သီးသန့်စစ်မှန်သော တပေါင်ဝေါဟာရများ (Falam, Hakha, Mizo မရောရ)</li>
-                <li>12. Negation ai si tawh — ငြင်းဆိုချက် ai si tawh</li>
-                <li>13. Negation ai si ngua — ငြင်းဆိုချက် ai si ngua</li>
-                <li>14. Direct refusal ai — တိုက်ရိုက်ငြင်းပယ်ချက် ai</li>
-                <li>15. Proof of Ownership ma — ပိုင်ဆိုင်မူပြသောအခါ (kei ma, kan ma, nang ma, nan ma, a ma te)</li>
-            </ul>
-        </section>
 
         <noscript>
             <section class="custom-glass rounded-2xl p-4 mt-4 text-xs text-slate-300 space-y-2">
@@ -703,6 +687,12 @@
             { id: 15, rule: "Proof of Ownership ma", desc: "ပိုင်ဆိုင်မူပြသောအခါ (kei ma, kan ma, nang ma, nan ma, a ma te)" }
         ];
 
+        const GRAMMAR_SEARCH_KEYWORDS = [
+            'grammar', 'role', 'rules', 'rule', 'သဒ္ဒါ', 'စည်းမျဉ်း',
+            'connector', 'celh ha', 'sov', 'un', 'in', 'cim', 'ma',
+            'tha', 'iang', 'mawi', 'ai si tawh', 'ai si ngua'
+        ];
+
         let selectedWord = null;
         const tbody = document.getElementById('dictionaryBody');
         const searchInput = document.getElementById('searchInput');
@@ -710,9 +700,33 @@
         const noResults = document.getElementById('noResults');
         const entryCount = document.getElementById('entryCount');
         const versionBadge = document.getElementById('versionBadge');
+        const grammarSection = document.getElementById('grammarReference');
+        const grammarRuleList = document.getElementById('grammarRuleList');
 
         if (versionBadge) {
             versionBadge.textContent = `v9.2 (${rawList.length} Words & Grammar AI)`;
+        }
+
+        function renderGrammarMatches(query) {
+            const q = query.toLowerCase().trim();
+            const isKeywordSearch = GRAMMAR_SEARCH_KEYWORDS.some(k => q.includes(k));
+            const matches = TAPONG_GRAMMAR_RULES.filter(r =>
+                r.rule.toLowerCase().includes(q) ||
+                r.desc.toLowerCase().includes(q) ||
+                r.id.toString() === q
+            );
+
+            if (!q || (!isKeywordSearch && matches.length === 0)) {
+                grammarSection.classList.add('hidden');
+                grammarRuleList.innerHTML = '';
+                return;
+            }
+
+            const items = matches.length > 0 ? matches : TAPONG_GRAMMAR_RULES;
+            grammarRuleList.innerHTML = items.map(r =>
+                `<li>${r.id}. <strong class="text-white">${escapeHtml(r.rule)}</strong> — ${escapeHtml(r.desc)}</li>`
+            ).join('');
+            grammarSection.classList.remove('hidden');
         }
 
         function renderTable(data) {
@@ -753,7 +767,7 @@
                 clearBtn.classList.add('hidden');
             }
 
-            const filteredData = rawList.filter(item => 
+            const filteredData = rawList.filter(item =>
                 item.tapong.toLowerCase().includes(query) ||
                 item.english.toLowerCase().includes(query) ||
                 item.myanmar.toLowerCase().includes(query) ||
@@ -761,6 +775,7 @@
             );
 
             renderTable(filteredData);
+            renderGrammarMatches(query);
         });
 
         function escapeHtml(text) {
@@ -773,11 +788,14 @@
             const dictBtn = document.getElementById('navDictBtn');
             const aiBtn = document.getElementById('navAiBtn');
 
+            grammarSection.classList.add('hidden');
+
             if (tab === 'dictionary') {
                 dictSec.classList.remove('hidden');
                 aiSec.classList.add('hidden');
                 dictBtn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 bg-blue-600 text-white shadow-md flex items-center justify-center gap-2 whitespace-nowrap';
                 aiBtn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2 whitespace-nowrap';
+                renderGrammarMatches(searchInput.value);
             } else {
                 dictSec.classList.add('hidden');
                 aiSec.classList.remove('hidden');
@@ -1067,7 +1085,7 @@
 
             if (["ang ki", "bongbi", "but", "ke zep", "mit ha lang", "halang", "ca uk", "cabuai", "inn, in", "duawr", "sizung", "biak inn", "toh khiang", "dongkham"].includes(lowerWord)) {
                 return {
-                    tapong: `Hi ${lowerWord} ah a tiar si.`,
+                    tapong: `Hi ${rawWord} ah a tiar si.`,
                     english: `This ${lowerEng} is new.`,
                     myanmar: `ဒီ "${firstMy}" က အသစ်ဖြစ်ပါတယ်။`
                 };
@@ -1309,6 +1327,7 @@
             searchInput.value = '';
             clearBtn.classList.add('hidden');
             renderTable(rawList);
+            renderGrammarMatches('');
             searchInput.focus();
         });
 

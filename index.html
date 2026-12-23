@@ -903,7 +903,11 @@
 
                 const itemsToSpeak = [];
                 if (selectedWord.tapong) {
-                    const pronouncedTapong = selectedWord.tapong.replace(/\bAi\b/gi, "eye");
+                    const rawTapong = selectedWord.tapong.trim();
+                    const pronouncedTapong = rawTapong
+                        .replace(/\bAi\b/gi, "eye")
+                        .replace(/\bAr\b/gi, "err")
+                        .replace(/\bSa\b/gi, "sar");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {

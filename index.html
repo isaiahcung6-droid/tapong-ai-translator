@@ -360,7 +360,7 @@
             { id: 8, tapong: "Bongbi", english: "Trousers", myanmar: "ဘောင်းဘီ" },
             { id: 9, tapong: "Buai", english: "Captain", myanmar: "ဗိုလ်" },
             { id: 10, tapong: "Buam", english: "Help", myanmar: "ကူညီသည်၊ ဖေးမသည်" },
-            { id: 11, tapong: "But", english: "Shoe", myanmar: "ဖိနပ်" },
+            { id: 11, tapong: "Buut", english: "Shoe", myanmar: "ဖိနပ်" },
             { id: 12, tapong: "Ca ha", english: "Enough", myanmar: "တော်ပြီ" },
             { id: 13, tapong: "Ca ni ni, Ni ruk ni", english: "Saturday", myanmar: "စနေနေ့" },
             { id: 14, tapong: "Ca uk", english: "Book", myanmar: "စာအုပ်" },
@@ -912,7 +912,8 @@
                         .replace(/\bSa\b/gi, "sar")
                         .replace(/\bSi\b/gi, "shi")
                         .replace(/\bUk\b/gi, "oke")
-                        .replace(/\bZu\b/gi, "ju");
+                        .replace(/\bZu\b/gi, "ju")
+                        .replace(/\bthu\b/gi, "too");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {

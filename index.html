@@ -919,7 +919,13 @@
                         .replace(/\bCaan\b/gi, "chan")
                         .replace(/\bEi\b/gi, "eih")
                         .replace(/\bHla\b/gi, "la")
-                        .replace(/\bHlai\b/gi,"lai");
+                        .replace(/\bHlai\b/gi,"lai")
+                        .replace(/\bHli\b/gi, "li")
+                        .replace(/\bHmai\b/gi, "mai")
+                        .replace(/\bHmeh\b/gi, "meh")
+                        .replace(/\bHming\b/gi, "ming")
+                        .replace(/\bHmu\b/gi, "mu")
+                        .replace(/\bHmun\b/gi, "mun");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {

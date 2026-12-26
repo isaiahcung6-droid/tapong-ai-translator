@@ -941,7 +941,9 @@
                         .replace(/\bPi\b/gi, "pee")
                         .replace(/\bAih\b/gi, "aik")
                         .replace(/\bSiangphahrang\b/gi, "siang pha rang")
-                        .replace(/\bSii\b/gi, "shi");
+                        .replace(/\bSii\b/gi, "shi")
+                        .repalce(/\bThum\b/gi, "tum")
+                        .replace(/\bThim\b/gi, "tim");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {

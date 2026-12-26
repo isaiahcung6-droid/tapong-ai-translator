@@ -487,7 +487,7 @@
             { id: 135, tapong: "Poisa kiltu", english: "Treasurer", myanmar: "ဘဏ္ဍာရေးမှူး" },
             { id: 136, tapong: "Pu, pu pu", english: "Uncle, Grandfather", myanmar: "ဦးလေး၊ အဖိုး" },
             { id: 137, tapong: "Ra", english: "Come", myanmar: "လာသည်" },
-            { id: 138, tapong: "Ra leh", english: "Come back", myanmar: "ပြန်လာသည်" },
+            { id: 138, tapong: "Ra leh in", english: "Come back", myanmar: "ပြန်လာသည်" },
             { id: 139, tapong: "Ral", english: "Enemy", myanmar: "ရန်သူ" },
             { id: 140, tapong: "Ral buai", english: "Captain", myanmar: "စစ်ဗိုလ်" },
             { id: 141, tapong: "Ral kap", english: "Army", myanmar: "စစ်သား" },
@@ -937,7 +937,8 @@
                         .replace(/\bUai\b/gi, "why")
                         .replace(/\bU\b/gi, "o")
                         .replace(/\bNga\b/gi, "ga")
-                        .replace(/\bHra\b/gi, "ra");
+                        .replace(/\bHra\b/gi, "ra")
+                        .replace(/\bPi\b/gi, "pee");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {

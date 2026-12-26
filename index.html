@@ -934,7 +934,8 @@
                         .replace(/\bKhua, Pui\b/gi, "kua, pui")
                         .replace(/\bSiar\b/gi, "ser")
                         .replace(/\bSir\b/gi, "sil")
-                        .replace(/\bUai\b/gi, "why");
+                        .replace(/\bUai\b/gi, "why")
+                        .replace(/\bU\b/gi, "o");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {

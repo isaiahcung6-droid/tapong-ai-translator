@@ -506,7 +506,7 @@
             { id: 154, tapong: "Sam", english: "Hair", myanmar: "ဆံပင်" },
             { id: 155, tapong: "Saw ngian", english: "Pray", myanmar: "ဆုတောင်းသည်" },
             { id: 156, tapong: "Sekan", english: "Second", myanmar: "စက္ကန့်" },
-            { id: 157, tapong: "Si zung", english: "Hospital", myanmar: "ဆေးရုံ" },
+            { id: 157, tapong: "Sii zung", english: "Hospital", myanmar: "ဆေးရုံ" },
             { id: 158, tapong: "Si, aw le", english: "Yes", myanmar: "ဟုတ်ကဲ့" },
             { id: 159, tapong: "Si ro ri", english: "Definitely, Absolutely", myanmar: "သေချာပေါက်" },
             { id: 160, tapong: "Si tawh, aih", english: "No", myanmar: "မဟုတ်ဘူး၊ မဟုတ်ပါ" },
@@ -910,7 +910,7 @@
                         .replace(/\bCa\b/gi, "cha")
                         .replace(/\bNi\b/gi, "nay")
                         .replace(/\bSa\b/gi, "sar")
-                        .replace(/\bSi, Sii\b/gi, "shi")
+                        .replace(/\bSi\b/gi, "shi")
                         .replace(/\bUk\b/gi, "oke")
                         .replace(/\bZu\b/gi, "ju")
                         .replace(/\bThu\b/gi, "too")
@@ -940,7 +940,8 @@
                         .replace(/\bHra\b/gi, "ra")
                         .replace(/\bPi\b/gi, "pee")
                         .replace(/\bAih\b/gi, "aik")
-                        .replace(/\bSiangphahrang\b/gi, "siang pha rang");
+                        .replace(/\bSiangphahrang\b/gi, "siang pha rang")
+                        .replace(/\bSii\b/gi, "shi");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {

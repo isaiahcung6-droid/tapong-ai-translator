@@ -506,7 +506,7 @@
             { id: 154, tapong: "Sam", english: "Hair", myanmar: "ဆံပင်" },
             { id: 155, tapong: "Saw ngian", english: "Pray", myanmar: "ဆုတောင်းသည်" },
             { id: 156, tapong: "Sekan", english: "Second", myanmar: "စက္ကန့်" },
-            { id: 157, tapong: "Si zung", english: "Hospital", myanmar: "ဆေးရုံ" },
+            { id: 157, tapong: "Sizung", english: "Hospital", myanmar: "ဆေးရုံ" },
             { id: 158, tapong: "Si, aw le", english: "Yes", myanmar: "ဟုတ်ကဲ့" },
             { id: 159, tapong: "Si ro ri", english: "Definitely, Absolutely", myanmar: "သေချာပေါက်" },
             { id: 160, tapong: "Si tawh, aih", english: "No", myanmar: "မဟုတ်ဘူး၊ မဟုတ်ပါ" },
@@ -953,7 +953,9 @@
                         .replace(/\bTlung\b/gi, "tung")
                         .replace(/\bTo\b/gi, "tho")
                         .replace(/\bKhiang\b/gi, "kiang")
-                        .replace(/\bUan\b/gi, "oan");
+                        .replace(/\bUan\b/gi, "oan")
+                        .replace(/\bUi\b/gi, "oo")
+                        .replace(/\bCo\b/gi, "cho");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {

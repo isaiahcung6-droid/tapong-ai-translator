@@ -958,7 +958,8 @@
                         .replace(/\bCo\b/gi, "cho")
                         .replace(/\bCozah\b/gi, "chozah")
                         .replace(/\bI\b/gi, "e")
-                        .replace(/\bThai\b/gi, "tai");
+                        .replace(/\bThai\b/gi, "tai")
+                        .replace(/\bthaizing\b/gi, "taizing");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {

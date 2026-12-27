@@ -956,7 +956,8 @@
                         .replace(/\bUan\b/gi, "oan")
                         .replace(/\bUi\b/gi, "oo")
                         .replace(/\bCo\b/gi, "cho")
-                        .replace(/\bCozah\b/gi, "chozah");
+                        .replace(/\bCozah\b/gi, "chozah")
+                        .replace(/\bI\b/gi, "e");
                     itemsToSpeak.push({ text: pronouncedTapong, lang: 'en-US', voice: enVoice || null });
                 }
                 if (selectedWord.english) {
